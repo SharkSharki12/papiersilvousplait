@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontière de Dieon — Poste Est, Secteur 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   FRONTIÈRE DE DIEON — Styles v2
+   Aesthetic: Soviet pixel brutalism + Papers Please palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg:        #0d0c0a;
+  --surface:   #171512;
+  --surface2:  #201e19;
+  --surface3:  #2a2720;
+  --border:    #3a3530;
+  --border2:   #524d45;
+  --text:      #c8bfaa;
+  --text-dim:  #6a6050;
+  --text-hi:   #e8dfc8;
+  --red:       #c02010;
+  --red2:      #901808;
+  --gold:      #c08810;
+  --green:     #207830;
+  --green2:    #3aaa48;
+  --blue:      #1a4880;
+  --paper:     #ece0c0;
+  --paper-dk:  #d4c498;
+  --paper-txt: #160e04;
+  --ink-r:     #780808;
+  --ink-b:     #080828;
+  --stamp-g:   #085028;
+  --stamp-r:   #780808;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-doc:   'Special Elite', cursive;
+  --font-mono:  'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+body { font-family: var(--font-mono); font-size: 13px; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+#app { width: 100vw; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.screen { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  padding: 10px 24px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 1px;
+  border: 2px solid;
+  transition: all 0.12s;
+  text-transform: uppercase;
+}
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red2);
+}
+.btn-primary:hover {
+  background: var(--red2);
+  box-shadow: 0 4px 16px rgba(192,32,16,0.4);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--surface3);
+  color: var(--text-dim);
+  border-color: var(--border);
+  font-size: 8px;
+  padding: 7px 14px;
+}
+.btn-secondary:hover { background: var(--surface2); color: var(--text); }
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+.intro-screen {
+  background: var(--bg);
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.intro-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px);
+  pointer-events: none;
+}
+.intro-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  text-align: center;
+  padding: 40px 20px;
+}
+.intro-emblem { margin-bottom: 8px; filter: drop-shadow(0 0 16px rgba(64,128,200,0.5)); }
+.intro-republic { font-family: var(--font-mono); font-size: 10px; letter-spacing: 6px; color: var(--text-dim); }
+.intro-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(18px, 4vw, 32px);
+  line-height: 1.4;
+  color: var(--text-hi);
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(64,128,200,0.4);
+}
+.intro-subtitle { font-size: 11px; color: var(--gold); letter-spacing: 3px; }
+.intro-year { font-family: var(--font-pixel); font-size: 8px; color: var(--text-dim); letter-spacing: 3px; }
+.intro-story {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.7;
+  border-left: 2px solid var(--red);
+  padding: 8px 12px;
+  text-align: left;
+  background: var(--surface);
+  margin: 8px 0;
+}
+.intro-start { margin-top: 16px; animation: pulsered 2s ease-in-out infinite; }
+@keyframes pulsered {
+  0%,100%{box-shadow:0 0 0 0 rgba(192,32,16,.4)}
+  50%{box-shadow:0 0 0 8px rgba(192,32,16,0)}
+}
+.intro-ally { font-size: 10px; color: var(--text-dim); }
+.ally-name { color: var(--green2); font-weight: bold; }
+
+/* ============================================================
+   BRIEFING
+   ============================================================ */
+.briefing-screen { background: var(--surface); overflow-y: auto; }
+.briefing-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--red2);
+  padding: 16px 24px;
+  border-bottom: 3px solid var(--red);
+}
+.briefing-day-badge {
+  display: inline-block;
+  background: #fff;
+  color: var(--red2);
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+.briefing-title { font-family: var(--font-pixel); font-size: 11px; color: #fff; line-height: 1.5; }
+.briefing-date { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+.briefing-story { font-size: 12px; font-style: italic; color: rgba(255,255,255,0.6); max-width: 300px; text-align: right; }
+.briefing-body {
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.briefing-section { background: var(--surface2); border: 1px solid var(--border); padding: 14px; }
+.briefing-bulletin { grid-column: 1/-1; }
+.section-label { font-family: var(--font-pixel); font-size: 7px; color: var(--gold); letter-spacing: 2px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 10px; }
+.bulletin-list li, .rules-list li { padding: 4px 0; font-size: 12px; line-height: 1.5; }
+.briefing-value { font-family: var(--font-mono); font-size: 11px; }
+.banned-val { color: var(--red); font-weight: bold; }
+.ally-val   { color: var(--green2); }
+.wanted-section { grid-column: 1/-1; }
+.wanted-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 11px; }
+.wanted-badge { background: var(--red); color: #fff; font-family: var(--font-pixel); font-size: 7px; padding: 2px 5px; flex-shrink: 0; }
+.briefing-actions { text-align: center; padding: 20px; }
+.briefing-warning { font-family: var(--font-pixel); font-size: 7px; color: var(--red); letter-spacing: 2px; margin-top: 10px; }
+
+/* ============================================================
+   GAME SCREEN
+   ============================================================ */
+.game-screen { display: flex; flex-direction: column; height: 100vh; }
+
+/* ── Top bar ─────────────────────────────────────────────────*/
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080706;
+  border-bottom: 2px solid var(--border);
+  padding: 6px 14px;
+  flex-shrink: 0;
+  gap: 10px;
+}
+.top-bar-left, .top-bar-right { display: flex; align-items: center; gap: 14px; }
+.top-info { display: flex; flex-direction: column; align-items: center; }
+.top-label { font-family: var(--font-pixel); font-size: 6px; letter-spacing: 1px; color: var(--text-dim); text-transform: uppercase; }
+.top-val { font-family: var(--font-pixel); font-size: 12px; color: var(--text-hi); }
+.credits-val { color: var(--gold); }
+.top-bar-center { text-align: center; }
+.top-title { font-family: var(--font-pixel); font-size: 9px; color: var(--text-hi); letter-spacing: 2px; }
+.top-date  { font-family: var(--font-mono); font-size: 10px; color: var(--gold); letter-spacing: 1px; margin-top: 2px; }
+.warning-lights { display: flex; gap: 4px; }
+.warn-dot { font-size: 14px; color: var(--border2); }
+.warn-dot.warn-on { color: var(--red); text-shadow: 0 0 6px var(--red); }
+.btn-sound { background: var(--surface2); border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+
+/* ── Game main ───────────────────────────────────────────────*/
+.game-main {
+  display: grid;
+  grid-template-columns: 210px 1fr 210px;
+  flex: 1;
+  overflow: hidden;
+}
+.person-panel, .docs-panel, .actions-panel {
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.actions-panel { border-right: none; }
+.panel-label { font-family: var(--font-pixel); font-size: 6px; letter-spacing: 2px; color: var(--text-dim); padding: 7px 10px 5px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+
+/* ── Person panel ────────────────────────────────────────────*/
+.person-panel { background: #100e0c; }
+.person-display { padding: 10px; flex: 1; }
+.person-card { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+.person-portrait-wrap {
+  position: relative;
+  width: 100px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0908;
+  border: 2px solid var(--border);
+}
+.person-portrait-wrap.noopcorp-border { border-color: var(--green); box-shadow: 0 0 12px rgba(32,120,48,0.4); }
+.ally-badge {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: 5px;
+  text-align: center;
+  padding: 2px;
+  letter-spacing: 1px;
+}
+.person-portrait { display: block; }
+.person-info { text-align: center; }
+.person-name-tag { font-size: 11px; line-height: 1.4; color: var(--text-hi); }
+.person-nation-tag { font-size: 12px; color: var(--text-dim); }
+.person-age-tag { font-family: var(--font-pixel); font-size: 6px; color: var(--text-dim); margin-top: 2px; }
+.speech-bubble { background: var(--surface2); border: 1px solid var(--border); padding: 6px 8px; font-size: 10px; font-style: italic; color: var(--text); line-height: 1.4; width: 100%; }
+.suspicion-bar { background: var(--red); color: #fff; font-family: var(--font-pixel); font-size: 5px; padding: 4px; text-align: center; letter-spacing: 1px; width: 100%; animation: blink-sus 1s ease-in-out infinite; }
+@keyframes blink-sus { 0%,100%{opacity:1}50%{opacity:0.5} }
+.queue-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; color: var(--text-dim); text-align: center; font-size: 11px; }
+.queue-icon { font-size: 28px; }
+.queue-processed { font-family: var(--font-pixel); font-size: 7px; }
+.loading-person { color: var(--text-dim); text-align: center; padding: 20px; font-size: 11px; }
+
+/* ── Docs panel ──────────────────────────────────────────────*/
+.docs-panel { background: #18160f; }
+.docs-area { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
+.no-docs { color: var(--text-dim); text-align: center; padding: 20px; font-style: italic; font-size: 11px; }
+
+/* ── Actions panel ───────────────────────────────────────────*/
+.actions-panel { background: var(--surface); padding-bottom: 10px; }
+.stamp-area { display: flex; gap: 0; padding: 10px; flex-shrink: 0; }
+.stamp-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 12px 6px; border: 2px solid;
+  font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px;
+  transition: all 0.1s; position: relative;
+}
+.approve-btn { background: rgba(8,80,40,.12); color: #3aaa48; border-color: var(--stamp-g); }
+.approve-btn:hover { background: rgba(8,80,40,.35); transform: translateY(-2px) scale(1.02); box-shadow: 0 4px 14px rgba(32,120,48,.5); }
+.approve-btn:active { transform: translateY(1px); }
+.deny-btn    { background: rgba(120,8,8,.12); color: #e84422; border-color: var(--stamp-r); }
+.deny-btn:hover    { background: rgba(120,8,8,.35); transform: translateY(-2px) scale(1.02); box-shadow: 0 4px 14px rgba(192,32,16,.5); }
+.deny-btn:active   { transform: translateY(1px); }
+.stamp-icon { font-size: 20px; }
+.stamp-label { font-size: 7px; }
+.stamp-key { font-size: 6px; color: var(--text-dim); margin-top: 2px; }
+
+.rules-ref { margin: 0 10px 8px; border: 1px solid var(--border); flex-shrink: 0; }
+.rules-mini { padding: 6px; display: flex; flex-direction: column; gap: 3px; background: var(--surface2); }
+.rule-item { font-family: var(--font-pixel); font-size: 6px; color: var(--text-dim); padding: 3px 4px; letter-spacing: .5px; }
+.rule-item.rule-active { color: var(--red); background: rgba(192,32,16,.08); }
+.rule-item.rule-ally   { color: var(--green2); }
+
+.day-log-mini { flex: 1; margin: 0 10px 8px; border: 1px solid var(--border); min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.log-entries { flex: 1; overflow-y: auto; padding: 5px; background: var(--surface2); display: flex; flex-direction: column; gap: 2px; }
+.log-row { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 10px; padding: 3px 4px; border-bottom: 1px solid var(--border); }
+.log-ok  { color: #3aaa48; }
+.log-err { color: var(--red); background: rgba(192,32,16,.08); }
+.log-icon { font-size: 11px; width: 14px; }
+.log-flag { width: 14px; }
+.log-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-pts  { font-weight: 700; flex-shrink: 0; }
+
+.end-day-btn { margin: 0 10px; width: calc(100% - 20px); flex-shrink: 0; }
+
+/* ── Result flash ────────────────────────────────────────────*/
+.result-flash {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-8deg);
+  z-index: 100; pointer-events: none; text-align: center;
+  animation: stampIn .15s ease-out forwards;
+}
+.result-flash.hidden { display: none; }
+@keyframes stampIn { from{transform:translate(-50%,-50%) rotate(-8deg) scale(1.6);opacity:0} to{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1} }
+.flash-stamp { font-family: var(--font-pixel); font-size: 26px; letter-spacing: 3px; padding: 6px 18px; border: 5px solid; opacity: .92; }
+.flash-approve .flash-stamp { color: var(--stamp-g); border-color: var(--stamp-g); }
+.flash-deny    .flash-stamp { color: var(--stamp-r); border-color: var(--stamp-r); }
+.flash-result { font-family: var(--font-pixel); font-size: 10px; margin-top: 4px; }
+.flash-correct .flash-result { color: #3aaa48; }
+.flash-wrong   .flash-result { color: var(--red); }
+.flash-delta { font-family: var(--font-pixel); font-size: 16px; }
+.flash-reason { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); max-width: 260px; margin: 0 auto; }
+
+/* ── Event overlay ───────────────────────────────────────────*/
+.event-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; z-index: 200; backdrop-filter: blur(3px); }
+.event-overlay.hidden { display: none; }
+.event-box { background: var(--surface2); border: 2px solid var(--gold); max-width: 420px; width: 90%; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.9); }
+.event-header { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; }
+.event-person { font-size: 11px; color: var(--text-dim); margin-bottom: 10px; font-style: italic; }
+.event-dialog { font-family: var(--font-doc); font-size: 15px; color: var(--text-hi); padding: 10px; background: var(--surface3); border-left: 3px solid var(--gold); margin-bottom: 14px; line-height: 1.5; }
+.event-choices { display: flex; flex-direction: column; gap: 6px; }
+.event-choice-btn { background: var(--surface3); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; text-align: left; font-family: var(--font-mono); font-size: 11px; transition: all .14s; }
+.event-choice-btn:hover { background: var(--surface); border-color: var(--gold); color: var(--gold); transform: translateX(4px); }
+
+/* ============================================================
+   DOCUMENTS
+   ============================================================ */
+.doc {
+  background: var(--paper);
+  color: var(--paper-txt);
+  font-family: var(--font-doc);
+  border: 1px solid var(--paper-dk);
+  padding: 10px;
+  position: relative;
+  box-shadow: 2px 3px 10px rgba(0,0,0,.6);
+  transition: transform .1s;
+}
+.doc:hover { transform: translateY(-2px); box-shadow: 3px 6px 18px rgba(0,0,0,.7); }
+.doc-expired { background: #eecec0; border-color: #c03000; }
+.doc-expired::after {
+  content: "EXPIRÉ";
+  position: absolute; top: 6px; right: 6px;
+  background: var(--red); color: #fff;
+  font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; padding: 2px 5px;
+}
+.doc-header { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--paper-dk); padding-bottom: 6px; margin-bottom: 8px; }
+.doc-flag { font-size: 18px; }
+.doc-country { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; }
+.doc-title   { font-family: var(--font-pixel); font-size: 6px; letter-spacing: 1px; color: var(--ink-b); margin-top: 2px; }
+.doc-seal { margin-left: auto; font-size: 18px; color: var(--ink-r); opacity: .5; }
+
+/* Passport specific */
+.pass-cover-bar { height: 5px; background: var(--pass-cover, #1a1a2a); margin: -10px -10px 8px; opacity: .8; }
+.pass-seal { color: var(--pass-accent, #6080b0); opacity: .8; }
+
+.doc-photo-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.pass-photo {
+  width: 60px; height: 74px;
+  background: #d8cfc0;
+  border: 1px solid var(--paper-dk);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.doc-main-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.doc-field { display: flex; flex-direction: column; gap: 0; }
+.doc-field-row { display: flex; gap: 10px; }
+.doc-field-row .doc-field { flex: 1; }
+.doc-label  { font-family: var(--font-mono); font-size: 6px; letter-spacing: 2px; color: var(--ink-b); opacity: .6; text-transform: uppercase; }
+.doc-value  { font-family: var(--font-doc); font-size: 12px; color: var(--paper-txt); line-height: 1.2; }
+.doc-value.name   { font-size: 13px; font-weight: bold; }
+.doc-value.mono   { font-family: var(--font-mono); font-size: 10px; }
+.doc-value.italic { font-style: italic; }
+.expired-field .doc-value { color: var(--red); font-weight: bold; }
+.doc-bottom { border-top: 1px solid var(--paper-dk); padding-top: 7px; }
+.doc-mrz { margin-top: 7px; background: rgba(0,0,0,.06); padding: 3px; }
+.mrz-line { font-family: var(--font-mono); font-size: 7px; letter-spacing: 1px; color: #333; word-break: break-all; display: block; }
+.doc-subtitle { font-size: 7px; letter-spacing: 2px; color: var(--ink-b); opacity: .6; font-family: var(--font-mono); }
+
+/* Visa */
+.visa { overflow: hidden; }
+.visa-stripe { height: 7px; background: var(--visa-color, #2878c8); margin: -10px -10px 8px; opacity: .7; }
+.visa-title { color: var(--visa-color, var(--ink-b)) !important; }
+.visa-subtitle { font-size: 7px; letter-spacing: 2px; color: var(--text-dim); font-family: var(--font-mono); }
+.visa-type-badge { margin-left: auto; background: var(--visa-color, #2878c8); color: #fff; font-family: var(--font-pixel); font-size: 6px; letter-spacing: 1px; padding: 3px 6px; }
+.visa-body { display: flex; flex-direction: column; gap: 5px; }
+.visa-watermark { position: absolute; bottom: 6px; right: 6px; font-family: var(--font-pixel); font-size: 20px; color: var(--visa-color, #2878c8); opacity: .07; pointer-events: none; }
+
+/* Work permit */
+.wp-header { gap: 8px; }
+.wp-icon { font-size: 16px; }
+.wp-body { display: flex; flex-direction: column; gap: 5px; }
+.wp-stamp { position: absolute; bottom: 8px; right: 8px; color: var(--stamp-g); border: 2px solid var(--stamp-g); font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; padding: 2px 6px; transform: rotate(-15deg); opacity: .7; }
+.doc.missing { background: #e8c8c0; display: flex; align-items: center; justify-content: center; min-height: 50px; }
+.doc-missing-label { color: var(--red); font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; }
+
+/* Press accred */
+.press-accred .wp-body { display: flex; flex-direction: column; gap: 5px; }
+
+/* Criminal */
+.criminal-record { background: #200808; color: #ff8866; border: 2px solid var(--red); }
+.criminal-header { display: flex; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; color: var(--red); margin-bottom: 8px; }
+.criminal-record .doc-label  { color: #ff8866; opacity: .7; }
+.criminal-record .doc-value  { color: #ff8866; }
+
+/* Wanted */
+.wanted-notice { background: #180800; border: 3px solid var(--red); animation: blink-wanted 1.5s ease-in-out infinite; }
+@keyframes blink-wanted { 0%,100%{border-color:var(--red)}50%{border-color:#ff5533;box-shadow:0 0 14px rgba(192,32,16,.6)} }
+.wanted-header { font-family: var(--font-pixel); font-size: 9px; letter-spacing: 2px; color: var(--red); text-align: center; margin-bottom: 8px; }
+.wanted-body { text-align: center; }
+.wanted-name  { font-family: var(--font-doc); font-size: 17px; color: #ff8855; margin-bottom: 4px; }
+.wanted-reason { font-family: var(--font-mono); font-size: 11px; color: #cc8855; margin-bottom: 7px; }
+.wanted-instruction { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; color: var(--red); }
+
+/* Entry slip */
+.slip-title { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; color: var(--ink-b); margin-bottom: 7px; }
+.slip-body  { display: flex; flex-direction: column; gap: 5px; }
+
+/* ============================================================
+   END DAY SCREEN
+   ============================================================ */
+.endday-screen { background: var(--surface); align-items: center; justify-content: center; padding: 32px 16px; overflow-y: auto; }
+.endday-header { font-family: var(--font-pixel); font-size: 18px; letter-spacing: 4px; color: var(--text-hi); text-align: center; margin-bottom: 8px; }
+.endday-story { font-style: italic; font-size: 12px; color: var(--text-dim); text-align: center; margin-bottom: 18px; max-width: 500px; }
+.endday-report { background: var(--surface2); border: 1px solid var(--border); padding: 20px; max-width: 500px; width: 100%; margin: 0 auto 16px; }
+.report-title { font-family: var(--font-pixel); font-size: 8px; letter-spacing: 3px; color: var(--gold); text-align: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.report-item { display: flex; flex-direction: column; gap: 2px; padding: 9px; background: var(--surface3); border: 1px solid var(--border); }
+.report-item.perf-perfect { border-color: var(--green); background: rgba(8,80,40,.15); }
+.report-item.perf-bad     { border-color: var(--red);   background: rgba(192,32,16,.1); }
+.report-item.total-earned { grid-column: 1/-1; background: var(--surface); }
+.report-label { font-family: var(--font-pixel); font-size: 6px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; }
+.report-val   { font-family: var(--font-pixel); font-size: 16px; color: var(--text-hi); margin-top: 3px; }
+.total-earned .report-val { color: var(--gold); font-size: 22px; }
+.perfect-badge { font-family: var(--font-pixel); font-size: 9px; letter-spacing: 3px; color: var(--gold); text-align: center; margin-top: 12px; animation: pulsegold 2s ease-in-out infinite; }
+@keyframes pulsegold { 0%,100%{opacity:1}50%{opacity:.5} }
+.warning-danger { color: var(--red); font-family: var(--font-pixel); font-size: 7px; letter-spacing: 1px; text-align: center; margin-top: 10px; }
+.next-day-preview { max-width: 500px; width: 100%; background: var(--surface2); border: 1px solid var(--border); border-left: 3px solid var(--gold); padding: 14px; margin: 0 auto 16px; }
+.next-label { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; }
+.next-day-preview li { font-size: 11px; padding: 3px 0; }
+.last-day-msg { font-size: 11px; color: var(--text-dim); text-align: center; margin-bottom: 16px; }
+
+/* ============================================================
+   END GAME
+   ============================================================ */
+.endgame-screen { align-items: center; justify-content: center; background: var(--bg); overflow-y: auto; }
+.endgame-content { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 580px; width: 90%; padding: 40px 20px; text-align: center; }
+.endgame-seal    { font-size: 56px; }
+.endgame-title   { font-family: var(--font-pixel); font-size: 22px; letter-spacing: 4px; color: var(--text-hi); }
+.endgame-subtitle { font-size: 12px; color: var(--text-dim); }
+.endgame-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.stat-block { background: var(--surface2); border: 1px solid var(--border); padding: 14px 8px; }
+.stat-block.stat-bad     { border-color: var(--red);   }
+.stat-block.stat-perfect { border-color: var(--green); }
+.stat-val   { font-family: var(--font-pixel); font-size: 18px; color: var(--text-hi); }
+.stat-label { font-family: var(--font-pixel); font-size: 6px; color: var(--text-dim); letter-spacing: 1px; margin-top: 5px; }
+.grade-display { display: flex; align-items: center; gap: 14px; padding: 14px 28px; border: 2px solid; background: var(--surface2); }
+.grade-s{border-color:#ffd700;color:#ffd700}
+.grade-a{border-color:#3aaa48;color:#3aaa48}
+.grade-b{border-color:#3a9ada;color:#3a9ada}
+.grade-c{border-color:var(--text-dim);color:var(--text)}
+.grade-d{border-color:var(--gold);color:var(--gold)}
+.grade-f{border-color:var(--red);color:var(--red)}
+.grade-letter { font-family: var(--font-pixel); font-size: 40px; }
+.grade-label  { font-family: var(--font-pixel); font-size: 9px; letter-spacing: 2px; }
+.achievements-list { background: var(--surface2); border: 1px solid var(--gold); padding: 14px; width: 100%; }
+.ach-title { font-family: var(--font-pixel); font-size: 7px; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; }
+.ach-row   { font-size: 11px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+
+/* ── Toasts ──────────────────────────────────────────────────*/
+.achievement-toast {
+  position: fixed; top: 55px; right: 14px;
+  background: var(--surface2); border: 2px solid var(--gold); color: var(--gold);
+  padding: 9px 14px; display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-pixel); font-size: 7px; z-index: 300;
+  animation: slideInRight .3s ease-out;
+  box-shadow: 0 8px 24px rgba(0,0,0,.7);
+}
+.event-result-toast {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 10px 18px; font-size: 11px; z-index: 300;
+  animation: slideUp .3s ease-out; text-align: center;
+}
+.result-pos { border-color: var(--green); color: var(--green2); }
+.result-neg { border-color: var(--red);   color: var(--red); }
+.result-pts { font-family: var(--font-pixel); font-size: 13px; margin-top: 4px; }
+@keyframes slideInRight { from{transform:translateX(100px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes slideUp { from{transform:translate(-50%,20px);opacity:0} to{transform:translate(-50%,0);opacity:1} }
+
+/* ── Scrollbars ──────────────────────────────────────────────*/
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); }
+
+/* ── Responsive ──────────────────────────────────────────────*/
+@media (max-width: 720px) {
+  .game-main { grid-template-columns: 1fr; }
+  .person-panel { max-height: 220px; }
+  .actions-panel { max-height: 220px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+// ====== data/gamedata.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Game Data v2
+//  Lore : République de Dieon, capitale Shéoc
+//  Poste Est, Secteur 7 — Frontière avec Vassii
+// ============================================================
+
+const GAME_YEAR = 2091;
+const GAME_BASE_DATE = new Date(2091, 3, 7); // 7 avril 2091
+
+const GAMEDATA = {
+
+  countries: [
+    { id: "dieon",    name: "Dieon",    flag: "🟦", allied: true,  home: true     },
+    { id: "noopcorp", name: "Noob Corp",flag: "🟩", allied: true,  bestAlly: true },
+    { id: "santord",  name: "Santord",  flag: "🟨", allied: true   },
+    { id: "proland",  name: "Proland",  flag: "🔵", allied: true   },
+    { id: "hone",     name: "Hone",     flag: "🟠", allied: true   },
+    { id: "rituanie", name: "Rituanie", flag: "🟣", allied: true   },
+    { id: "morenia",  name: "Morenia",  flag: "🔶", allied: true   },
+    { id: "vassii",   name: "Vassii",   flag: "🔴", allied: false, hostile: true },
+  ],
+
+  get foreignCountries() { return this.countries.filter(c => !c.home); },
+
+  lore: {
+    playerCountry: "Dieon",
+    capital: "Shéoc",
+    postName: "Poste Est — Secteur 7",
+    year: 2091,
+  },
+
+  namesByCountry: {
+    noopcorp: {
+      male:   ["Kael","Dren","Fyxon","Torvan","Brek","Alsen","Noric","Zeph","Vander","Pelk"],
+      female: ["Lyra","Sova","Mirex","Talni","Frix","Delka","Ayen","Surna","Olix","Breva"],
+      last:   ["Norvik","Drenkai","Faxon","Torben","Alvek","Brexal","Nidrek","Zolvak","Pelkar","Sunvik"],
+    },
+    santord: {
+      male:   ["Emard","Clavel","Sostien","Hervé","Loric","Damian","Félix","Arnoul","Théo","Gustave"],
+      female: ["Céleste","Armande","Lotixa","Faye","Soline","Ninette","Odile","Rosalind","Tilde","Eloa"],
+      last:   ["Brenault","Cassard","Duvivier","Fauré","Gousset","Lebrun","Marchal","Noireau","Petitpas","Renard"],
+    },
+    proland: {
+      male:   ["Borek","Stelian","Vojen","Radko","Lubos","Mirko","Tibor","Rastis","Zdeněk","Antonín"],
+      female: ["Branka","Vedra","Sonja","Halka","Darina","Milota","Renáta","Sylva","Zuzana","Petra"],
+      last:   ["Holíček","Straka","Novotný","Kovář","Dvořák","Krejčí","Blaha","Pospíšil","Vávra","Sedláček"],
+    },
+    hone: {
+      male:   ["Sigvard","Halvard","Torsten","Leif","Ragnvald","Birger","Kjell","Gunnar","Arvid","Ulf"],
+      female: ["Ingrid","Astrid","Gudrun","Sigrid","Ragnhild","Solveig","Ása","Brynnhild","Hlíf","Thora"],
+      last:   ["Skjold","Bergmann","Ulfsson","Thorvald","Eriksen","Hallgrim","Bjornstad","Naess","Kvam","Lund"],
+    },
+    rituanie: {
+      male:   ["Arnas","Vilius","Edvard","Kaspar","Rytis","Tautvydas","Mindaugas","Linas","Gintaras","Jokubas"],
+      female: ["Ruta","Daiva","Akvile","Jurate","Skaidre","Neringa","Monika","Ugne","Vilma","Aldona"],
+      last:   ["Zukauskas","Kazlauskas","Jankauskas","Petraitis","Maciulis","Stankevičius","Grigas","Paulauskas","Rudys","Balcius"],
+    },
+    morenia: {
+      male:   ["Aldric","Konrad","Wendel","Berthold","Frieder","Volkmar","Hartmann","Sigbert","Odo","Rudiger"],
+      female: ["Hildegard","Brunhild","Walburga","Gisela","Hedwig","Mechthild","Trude","Irmgard","Lore","Adelheid"],
+      last:   ["Eisenberg","Grunwald","Hochmann","Lowenstein","Meyerhofer","Neubauer","Ortner","Riesner","Steinmetz","Kaltenbrunner"],
+    },
+    vassii: {
+      male:   ["Drakon","Vorsh","Krelev","Batur","Skarev","Molnir","Drazen","Ukoth","Vrans","Gorek"],
+      female: ["Svara","Drekta","Molva","Kasha","Vrenna","Sulta","Barka","Orvash","Ulkeva","Drenna"],
+      last:   ["Voskov","Drakhen","Skrelev","Molnov","Baturo","Ulkhan","Vorenk","Drashev","Karkov","Gronski"],
+    },
+    dieon: {
+      male:   ["Elian","Corven","Théodan","Méric","Solan","Farael","Jorvane","Liris","Brakon","Aldean"],
+      female: ["Aëlis","Silvane","Mérane","Toriel","Drela","Faina","Lorisel","Yseult","Calvane","Brielle"],
+      last:   ["Shérin","Brekot","Vannel","Dréval","Corvan","Tirosel","Élane","Morven","Brécot","Aelvan"],
+    },
+  },
+
+  occupations: [
+    "Ingénieur","Médecin","Commerçant","Enseignant","Agriculteur",
+    "Militaire (retraité)","Journaliste","Diplomate","Étudiant","Infirmier",
+    "Cuisinier","Architecte","Mécanicien","Traducteur","Chercheur","Ouvrier","Pilote",
+  ],
+
+  visaTypes: [
+    { id: "work",    label: "TRAVAIL",  color: "#c87820", duration: 90  },
+    { id: "tourist", label: "TOURISME", color: "#2878c8", duration: 14  },
+    { id: "transit", label: "TRANSIT",  color: "#607080", duration: 2   },
+    { id: "student", label: "ÉTUDES",   color: "#7840a8", duration: 180 },
+    { id: "medical", label: "MÉDICAL",  color: "#c02020", duration: 30  },
+    { id: "diplo",   label: "DIPLOMATE",color: "#a89020", duration: 365 },
+  ],
+
+  dayRules: {
+    1: {
+      title: "JOUR 1 — PRISE DE POSTE",
+      bulletin: [
+        "Agent, bienvenue au Poste Est, Secteur 7 de Shéoc.",
+        "Vérifiez que le passeport présenté n'est pas expiré.",
+        "Vassii est un pays interdit — refusez TOUT ressortissant Vassii.",
+        "La date du jour est affichée en haut à droite de votre interface.",
+      ],
+      story: "Un mardi ordinaire à la frontière. Le soleil se lève sur Shéoc.",
+      rules: {
+        bannedCountries: ["vassii"],
+        requirePassport: true,
+        visaRequiredFrom: [],
+        requireWorkPermit: false,
+        criminalCheck: false,
+        heightCheck: false,
+        fingerprints: false,
+      }
+    },
+    2: {
+      title: "JOUR 2 — ALERTE DIPLOMATIQUE",
+      bulletin: [
+        "Des espions Vassii ont été arrêtés à Shéoc hier soir.",
+        "Noob Corp renforce sa présence militaire à notre frontière sud.",
+        "NOUVEAU : Les journalistes doivent présenter une accréditation de presse valide.",
+        "Vassii reste interdit.",
+      ],
+      story: "La tension monte. Les rues de Shéoc sont plus calmes qu'à l'ordinaire.",
+      rules: {
+        bannedCountries: ["vassii"],
+        requirePassport: true,
+        visaRequiredFrom: [],
+        requireWorkPermit: false,
+        criminalCheck: false,
+        heightCheck: false,
+        fingerprints: false,
+        pressAccredRequired: true,
+      }
+    },
+    3: {
+      title: "JOUR 3 — ÉTAT D'ALERTE ORANGE",
+      bulletin: [
+        "Le Général Voskov de Vassii a menacé Dieon à la radio nationale.",
+        "Noob Corp envoie 3 000 soldats à notre frontière — signe de soutien fort.",
+        "NOUVEAU : Permis de travail obligatoire pour les travailleurs étrangers.",
+        "NOUVEAU : Visa obligatoire pour les visiteurs de Rituanie (désaccord commercial en cours).",
+      ],
+      story: "Des camions militaires de Noob Corp traversent votre poste. L'atmosphère est lourde.",
+      rules: {
+        bannedCountries: ["vassii"],
+        requirePassport: true,
+        visaRequiredFrom: ["rituanie"],
+        requireWorkPermit: true,
+        criminalCheck: false,
+        heightCheck: false,
+        fingerprints: false,
+        pressAccredRequired: true,
+      }
+    },
+    4: {
+      title: "JOUR 4 — INCIDENT ARMÉ",
+      bulletin: [
+        "Des soldats Vassii ont tiré sur le Poste Nord. 2 gardes dionéens tués.",
+        "Noob Corp active le Traité d'Amitié Perpétuelle — soutien TOTAL à Dieon.",
+        "NOUVEAU : Contrôle des casiers judiciaires pour tous les voyageurs.",
+        "NOUVEAU : Visa obligatoire pour Morenia (neutralité jugée suspecte par Shéoc).",
+      ],
+      story: "La radio diffuse les funérailles en direct. Les queues à la frontière n'ont jamais été aussi longues.",
+      rules: {
+        bannedCountries: ["vassii"],
+        requirePassport: true,
+        visaRequiredFrom: ["rituanie","morenia"],
+        requireWorkPermit: true,
+        criminalCheck: true,
+        heightCheck: false,
+        fingerprints: false,
+        pressAccredRequired: true,
+      }
+    },
+    5: {
+      title: "JOUR 5 — MOBILISATION GÉNÉRALE",
+      bulletin: [
+        "Dieon est en état de guerre. Vassii a lancé une offensive à l'est.",
+        "Noob Corp a déployé son aviation — combats violents au nord de Shéoc.",
+        "NOUVEAU : Empreintes digitales pour TOUS les non-dionéens.",
+        "NOUVEAU : Taille minimum 150cm requise pour les permis de travail.",
+        "NOUVEAU : Morenia désormais INTERDITE (collaboration présumée avec Vassii).",
+        "Seuls Noob Corp (pas de visa requis — allié maximal) et les autres alliés avec visa.",
+      ],
+      story: "Des explosions résonnent au loin. Votre poste est le dernier rempart avant Shéoc.",
+      rules: {
+        bannedCountries: ["vassii","morenia"],
+        requirePassport: true,
+        visaRequiredFrom: ["rituanie","santord","proland","hone"],
+        requireWorkPermit: true,
+        criminalCheck: true,
+        heightCheck: true,
+        minHeight: 150,
+        fingerprints: true,
+        pressAccredRequired: true,
+        noopcorpVIP: true,
+      }
+    },
+  },
+
+  wantedList: [
+    { lastName: "Voskov",  firstName: "Drakon", reason: "Agent Vassii — meurtre de gardes-frontières" },
+    { lastName: "Skrelev", firstName: "Molnir", reason: "Trafic d'armes biologiques" },
+    { lastName: "Gronski", firstName: "Batur",  reason: "Espionnage militaire actif" },
+  ],
+
+  specialEvents: [
+    {
+      id: "bribe",
+      chance: 0.09,
+      dialog: "Écoutez... je ne veux pas d'ennuis. Voici 200 crédits dionéens. On n'a rien vu.",
+      choices: [
+        { label: "Accepter (200 cr, risque élevé)",  action: "bribe_accept" },
+        { label: "Refuser & signaler l'incident",     action: "bribe_reject" },
+        { label: "Refuser sans signaler",              action: "bribe_ignore" },
+      ]
+    },
+    {
+      id: "refugee",
+      chance: 0.07,
+      dialog: "Agent, je vous en supplie. Vassii a exécuté ma famille. Si vous me renvoyez là-bas... c'est ma mort.",
+      choices: [
+        { label: "Laisser passer (infraction)",      action: "refugee_pass"   },
+        { label: "Contacter l'Agence des Réfugiés",  action: "refugee_report" },
+        { label: "Refuser — règles strictes",         action: "refugee_deny"   },
+      ]
+    },
+    {
+      id: "noopcorp_officer",
+      chance: 0.05,
+      dialog: "Agent Kael Norvik, Forces Spéciales de Noob Corp. Cet individu est sous mandat international. Laissez-moi agir.",
+      choices: [
+        { label: "Obtempérer (allié prioritaire)",   action: "officer_comply" },
+        { label: "Demander badge + accréditation",   action: "officer_badge"  },
+      ]
+    },
+    {
+      id: "vassii_spy",
+      chance: 0.05,
+      dialog: "Je suis... de Santord. J'ai perdu mes papiers dans le train ce matin. C'est tout.",
+      choices: [
+        { label: "Retenir & alerter la sécurité",    action: "spy_detain"  },
+        { label: "Accepter l'explication",            action: "spy_ignore"  },
+      ]
+    },
+  ],
+
+  scoring: {
+    correctApprove:  10,
+    correctDeny:     10,
+    wrongApprove:   -20,
+    wrongDeny:       -5,
+    bribeAccept:     200,
+    bribeRisk:      -150,
+    refugeePass:    -10,
+    refugeeReport:    8,
+    officerComply:   10,
+    officerBadgeFail:-8,
+    spyDetain:       20,
+    spyIgnore:      -25,
+  },
+
+  salaryPerCorrect: 6,
+  baseBonus: 25,
+  errorPenalty: 12,
+
+  approveTexts: ["APPROUVÉ","ENTRÉE AUTORISÉE","BIENVENUE À DIEON","ACCÈS ACCORDÉ"],
+  denyTexts:    ["REFUSÉ","ENTRÉE INTERDITE","DOCUMENTS NON CONFORMES","FAITES DEMI-TOUR"],
+
+  passportColors: {
+    noopcorp: { cover: "#0a2a0a", accent: "#3ada6a" },
+    santord:  { cover: "#2a1a08", accent: "#e8a040" },
+    proland:  { cover: "#081828", accent: "#4090e0" },
+    hone:     { cover: "#281808", accent: "#c8901a" },
+    rituanie: { cover: "#180828", accent: "#9050c8" },
+    morenia:  { cover: "#280808", accent: "#c84040" },
+    vassii:   { cover: "#1a0000", accent: "#cc2020" },
+    dieon:    { cover: "#081228", accent: "#4080c8" },
+  },
+};
+
+if (typeof module !== "undefined") module.exports = GAMEDATA;
+
+
+// ====== js/character-renderer.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Character Renderer
+//  Papers-Please style pixel art portraits via SVG
+// ============================================================
+
+const CharacterRenderer = (() => {
+
+  // Seed-based pseudo-random for deterministic portraits per person
+  function seededRand(seed) {
+    let s = seed;
+    return () => {
+      s = (s * 1664525 + 1013904223) & 0xffffffff;
+      return (s >>> 0) / 0xffffffff;
+    };
+  }
+
+  // Color palettes per country
+  const SKIN_TONES = {
+    noopcorp: ["#e8c89a","#d4a870","#c09060"],
+    santord:  ["#f0d8b0","#e8c890","#d4b070"],
+    proland:  ["#e0c090","#d4a870","#c89060"],
+    hone:     ["#f8e8c8","#f0d0a0","#e0c080"],
+    rituanie: ["#e0b880","#d0a060","#c09050"],
+    morenia:  ["#f0d8b0","#e4c890","#d8b870"],
+    vassii:   ["#d0b880","#c8a068","#b88858"],
+    dieon:    ["#e8d0a0","#dcc080","#c8a868"],
+  };
+
+  const HAIR_COLORS = ["#1a1008","#2a1810","#3a2010","#483020","#6a4830","#a07840","#c8a060","#e8d0a0","#f0e8d0","#d04020","#202030"];
+  const EYE_COLORS  = ["#1a1008","#2a1810","#3a5030","#204060","#504030","#306050"];
+
+  // Country-specific clothing colors
+  const CLOTHING = {
+    noopcorp: ["#1a3a1a","#2a4a2a","#304830","#1a4a2a"],
+    santord:  ["#3a2010","#503020","#4a3818","#603828"],
+    proland:  ["#102030","#182840","#203050","#182038"],
+    hone:     ["#302010","#483020","#503828","#402818"],
+    rituanie: ["#200828","#302040","#281838","#382050"],
+    morenia:  ["#280808","#401818","#501818","#382010"],
+    vassii:   ["#1a0808","#2a1010","#200a0a","#180808"],
+    dieon:    ["#081828","#102038","#182848","#0a2030"],
+  };
+
+  // Mouth expressions
+  const MOODS_MOUTH = {
+    calm:                (x,y) => `<rect x="${x}" y="${y}" width="6" height="1" fill="#a06040"/>`,
+    friendly:            (x,y) => `<rect x="${x-1}" y="${y}" width="8" height="1" fill="#a06040"/><rect x="${x}" y="${y+1}" width="6" height="1" fill="#a06040"/>`,
+    tired:               (x,y) => `<rect x="${x+1}" y="${y}" width="4" height="1" fill="#906030"/>`,
+    bored:               (x,y) => `<rect x="${x}" y="${y}" width="6" height="1" fill="#806028"/>`,
+    nervous:             (x,y) => `<rect x="${x}" y="${y}" width="3" height="1" fill="#906030"/><rect x="${x+4}" y="${y}" width="2" height="1" fill="#906030"/>`,
+    sweating:            (x,y) => `<rect x="${x}" y="${y}" width="2" height="1" fill="#906030"/><rect x="${x+4}" y="${y}" width="2" height="1" fill="#906030"/>`,
+    avoiding_eye_contact:(x,y) => `<rect x="${x+1}" y="${y}" width="4" height="1" fill="#806028"/>`,
+  };
+
+  function drawMouth(x, y, mood) {
+    const fn = MOODS_MOUTH[mood] || MOODS_MOUTH.calm;
+    if (typeof fn === 'function') return fn(x, y);
+    return fn;
+  }
+
+  // ── Main portrait renderer ─────────────────────────────────
+  function renderPortrait(person) {
+    const r = seededRand(person.id.split('').reduce((a,c)=>a+c.charCodeAt(0),0));
+    const countryId = person.nationality.id;
+
+    const skins    = SKIN_TONES[countryId] || SKIN_TONES.dieon;
+    const skin     = skins[Math.floor(r() * skins.length)];
+    const hairCol  = HAIR_COLORS[Math.floor(r() * HAIR_COLORS.length)];
+    const eyeCol   = EYE_COLORS[Math.floor(r() * EYE_COLORS.length)];
+    const clothCol = (CLOTHING[countryId] || CLOTHING.dieon)[Math.floor(r() * 4)];
+
+    const isFemale  = person.gender === "female";
+    const age       = person.age;
+    const isOld     = age > 55;
+    const isYoung   = age < 28;
+
+    // Accessory roll
+    const hasGlasses = r() < 0.28;
+    const hasBeard   = !isFemale && r() < 0.35;
+    const hasHat     = r() < 0.15;
+    const hasScar    = person.mood === "sweating" && r() < 0.5;
+    const hasSweat   = person.mood === "sweating" || person.mood === "nervous";
+
+    // Hair style index
+    const hairStyle  = isFemale ? Math.floor(r() * 4) : Math.floor(r() * 5);
+
+    const W = 48, H = 64;
+    const cx = 24; // face center x
+
+    // ── Base skin tone (slightly darker shade for shadow) ──
+    const skinDark = shadeColor(skin, -30);
+    const skinMid  = shadeColor(skin, -15);
+
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="image-rendering:pixelated;width:96px;height:128px;display:block;">`;
+
+    // Background (booth/wall)
+    svg += `<rect width="${W}" height="${H}" fill="#1a1614"/>`;
+    svg += `<rect x="4" y="4" width="${W-8}" height="${H-8}" fill="#141210"/>`;
+
+    // ── Body / Shoulders ──────────────────────────────────────
+    // Collar area
+    svg += `<rect x="8" y="48" width="32" height="16" fill="${clothCol}"/>`;
+    // Shirt/collar
+    svg += `<rect x="18" y="45" width="12" height="6" fill="#c8c0b0"/>`;
+    svg += `<rect x="20" y="44" width="4" height="3" fill="#c8c0b0"/>`;
+    svg += `<rect x="24" y="44" width="4" height="3" fill="#c8c0b0"/>`;
+    // Neck
+    svg += `<rect x="20" y="41" width="8" height="5" fill="${skin}"/>`;
+
+    // ── Face shape ─────────────────────────────────────────────
+    // Face base
+    svg += `<rect x="14" y="18" width="20" height="26" fill="${skin}"/>`;
+    // Cheeks (slightly wider)
+    svg += `<rect x="12" y="22" width="3" height="14" fill="${skin}"/>`;
+    svg += `<rect x="33" y="22" width="3" height="14" fill="${skin}"/>`;
+    // Chin
+    svg += `<rect x="16" y="42" width="16" height="3" fill="${skin}"/>`;
+    svg += `<rect x="18" y="44" width="12" height="2" fill="${skin}"/>`;
+    svg += `<rect x="20" y="45" width="8" height="1" fill="${skin}"/>`;
+
+    // Face shadow (right side)
+    svg += `<rect x="33" y="22" width="2" height="20" fill="${skinMid}" opacity="0.5"/>`;
+    // Forehead shadow
+    svg += `<rect x="14" y="18" width="20" height="3" fill="${skinMid}" opacity="0.3"/>`;
+
+    // ── Ears ──────────────────────────────────────────────────
+    svg += `<rect x="12" y="26" width="3" height="6" fill="${skin}"/>`;
+    svg += `<rect x="33" y="26" width="3" height="6" fill="${skin}"/>`;
+    svg += `<rect x="13" y="27" width="1" height="4" fill="${skinDark}" opacity="0.4"/>`;
+
+    // ── Eyes ──────────────────────────────────────────────────
+    const eyeY = 26;
+    const eyeLx = 17, eyeRx = 27;
+    // Eye whites
+    svg += `<rect x="${eyeLx}" y="${eyeY}" width="6" height="4" fill="#e8e0d0"/>`;
+    svg += `<rect x="${eyeRx}" y="${eyeY}" width="6" height="4" fill="#e8e0d0"/>`;
+    // Eye shadow top
+    svg += `<rect x="${eyeLx}" y="${eyeY}" width="6" height="1" fill="${skinDark}" opacity="0.3"/>`;
+    svg += `<rect x="${eyeRx}" y="${eyeY}" width="6" height="1" fill="${skinDark}" opacity="0.3"/>`;
+
+    // Irises
+    const looking = person.mood === "avoiding_eye_contact" ? 1 : 0;
+    svg += `<rect x="${eyeLx+1+looking}" y="${eyeY+1}" width="3" height="2" fill="${eyeCol}"/>`;
+    svg += `<rect x="${eyeRx+1+looking}" y="${eyeY+1}" width="3" height="2" fill="${eyeCol}"/>`;
+    // Pupils
+    svg += `<rect x="${eyeLx+2+looking}" y="${eyeY+1}" width="1" height="2" fill="#080808"/>`;
+    svg += `<rect x="${eyeRx+2+looking}" y="${eyeY+1}" width="1" height="2" fill="#080808"/>`;
+    // Highlights
+    svg += `<rect x="${eyeLx+1}" y="${eyeY+1}" width="1" height="1" fill="#ffffff" opacity="0.6"/>`;
+    svg += `<rect x="${eyeRx+1}" y="${eyeY+1}" width="1" height="1" fill="#ffffff" opacity="0.6"/>`;
+    // Eyelids bottom
+    svg += `<rect x="${eyeLx}" y="${eyeY+3}" width="6" height="1" fill="${skinDark}" opacity="0.4"/>`;
+    svg += `<rect x="${eyeRx}" y="${eyeY+3}" width="6" height="1" fill="${skinDark}" opacity="0.4"/>`;
+
+    // Tired drooping eyelid
+    if (person.mood === "tired") {
+      svg += `<rect x="${eyeLx}" y="${eyeY}" width="6" height="2" fill="${skin}" opacity="0.6"/>`;
+      svg += `<rect x="${eyeRx}" y="${eyeY}" width="6" height="2" fill="${skin}" opacity="0.6"/>`;
+    }
+
+    // ── Eyebrows ───────────────────────────────────────────────
+    const browY = eyeY - 3;
+    if (person.mood === "nervous" || person.mood === "sweating") {
+      // Raised anxious brows
+      svg += `<rect x="${eyeLx}" y="${browY-1}" width="5" height="1" fill="${hairCol}"/>`;
+      svg += `<rect x="${eyeRx+1}" y="${browY-1}" width="5" height="1" fill="${hairCol}"/>`;
+    } else {
+      svg += `<rect x="${eyeLx}" y="${browY}" width="6" height="1" fill="${hairCol}"/>`;
+      svg += `<rect x="${eyeRx}" y="${browY}" width="6" height="1" fill="${hairCol}"/>`;
+    }
+    if (isOld) {
+      // Bushy old brows
+      svg += `<rect x="${eyeLx-1}" y="${browY}" width="8" height="2" fill="${hairCol}" opacity="0.6"/>`;
+      svg += `<rect x="${eyeRx-1}" y="${browY}" width="8" height="2" fill="${hairCol}" opacity="0.6"/>`;
+    }
+
+    // ── Nose ──────────────────────────────────────────────────
+    svg += `<rect x="22" y="31" width="2" height="5" fill="${skinMid}"/>`;
+    svg += `<rect x="20" y="35" width="3" height="2" fill="${skinDark}" opacity="0.3"/>`;
+    svg += `<rect x="25" y="35" width="3" height="2" fill="${skinDark}" opacity="0.3"/>`;
+
+    // ── Mouth ─────────────────────────────────────────────────
+    svg += drawMouth(20, 39, person.mood);
+
+    // ── Beard (males) ──────────────────────────────────────────
+    if (hasBeard) {
+      const beardDensity = isOld ? 0.8 : 0.5;
+      // Stubble / beard pixels
+      for (let bx = 15; bx <= 31; bx += 1) {
+        for (let by = 38; by <= 44; by += 1) {
+          if (seededRand(bx*by+person.id.length)() < beardDensity * 0.4) {
+            svg += `<rect x="${bx}" y="${by}" width="1" height="1" fill="${hairCol}" opacity="0.6"/>`;
+          }
+        }
+      }
+    }
+
+    // ── Wrinkles (old) ─────────────────────────────────────────
+    if (isOld) {
+      svg += `<rect x="15" y="28" width="2" height="1" fill="${skinDark}" opacity="0.3"/>`;
+      svg += `<rect x="31" y="28" width="2" height="1" fill="${skinDark}" opacity="0.3"/>`;
+      svg += `<rect x="22" y="42" width="4" height="1" fill="${skinDark}" opacity="0.25"/>`;
+    }
+
+    // ── Scar ──────────────────────────────────────────────────
+    if (hasScar) {
+      svg += `<rect x="26" y="25" width="1" height="6" fill="${skinDark}" opacity="0.7"/>`;
+      svg += `<rect x="27" y="26" width="1" height="4" fill="#c05030" opacity="0.5"/>`;
+    }
+
+    // ── Sweat drops ────────────────────────────────────────────
+    if (hasSweat) {
+      svg += `<rect x="13" y="22" width="2" height="3" fill="#6090c0" opacity="0.7"/>`;
+      svg += `<rect x="13" y="25" width="1" height="1" fill="#4070a0" opacity="0.5"/>`;
+    }
+
+    // ── Hair ──────────────────────────────────────────────────
+    // Hair top always covers top of face
+    svg += renderHair(isFemale, hairStyle, hairCol, cx, isOld, r);
+
+    // ── Glasses ───────────────────────────────────────────────
+    if (hasGlasses) {
+      const glassCol = r() < 0.5 ? "#1a1008" : "#303a40";
+      // Left frame
+      svg += `<rect x="${eyeLx-1}" y="${eyeY-1}" width="8" height="6" fill="none" stroke="${glassCol}" stroke-width="1"/>`;
+      svg += `<rect x="${eyeLx-1}" y="${eyeY-1}" width="8" height="6" fill="#6090b0" opacity="0.08"/>`;
+      // Right frame
+      svg += `<rect x="${eyeRx-1}" y="${eyeY-1}" width="8" height="6" fill="none" stroke="${glassCol}" stroke-width="1"/>`;
+      svg += `<rect x="${eyeRx-1}" y="${eyeY-1}" width="8" height="6" fill="#6090b0" opacity="0.08"/>`;
+      // Bridge
+      svg += `<rect x="${eyeLx+7}" y="${eyeY+1}" width="${eyeRx-eyeLx-7}" height="1" fill="${glassCol}"/>`;
+      // Arms
+      svg += `<rect x="${eyeLx-3}" y="${eyeY+1}" width="3" height="1" fill="${glassCol}"/>`;
+      svg += `<rect x="${eyeRx+7}" y="${eyeY+1}" width="3" height="1" fill="${glassCol}"/>`;
+    }
+
+    // ── Hat ───────────────────────────────────────────────────
+    if (hasHat) {
+      const hatCol = shadeColor(clothCol, 10);
+      svg += `<rect x="10" y="10" width="28" height="10" fill="${hatCol}"/>`;
+      svg += `<rect x="8"  y="18" width="32" height="3"  fill="${hatCol}"/>`;
+      svg += `<rect x="10" y="10" width="28" height="2" fill="${shadeColor(hatCol, 20)}"/>`;
+    }
+
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderHair(isFemale, style, col, cx, isOld, r) {
+    const opacity = isOld ? 0.5 : 1.0;
+    const grey = isOld ? `<rect x="14" y="12" width="20" height="10" fill="#c0c0b8" opacity="0.3"/>` : '';
+
+    if (isFemale) {
+      switch (style) {
+        case 0: // Long straight
+          return grey + `
+            <rect x="14" y="12" width="20" height="8" fill="${col}" opacity="${opacity}"/>
+            <rect x="12" y="16" width="4"  height="26" fill="${col}" opacity="${opacity}"/>
+            <rect x="32" y="16" width="4"  height="26" fill="${col}" opacity="${opacity}"/>
+            <rect x="13" y="13" width="22" height="3"  fill="${col}" opacity="${opacity}"/>`;
+        case 1: // Bun
+          return grey + `
+            <rect x="14" y="12" width="20" height="8" fill="${col}" opacity="${opacity}"/>
+            <rect x="12" y="16" width="4"  height="10" fill="${col}" opacity="${opacity}"/>
+            <rect x="32" y="16" width="4"  height="10" fill="${col}" opacity="${opacity}"/>
+            <rect x="20" y="8"  width="8"  height="8"  fill="${col}" opacity="${opacity}"/>`;
+        case 2: // Short bob
+          return grey + `
+            <rect x="14" y="12" width="20" height="8" fill="${col}" opacity="${opacity}"/>
+            <rect x="12" y="16" width="4"  height="16" fill="${col}" opacity="${opacity}"/>
+            <rect x="32" y="16" width="4"  height="16" fill="${col}" opacity="${opacity}"/>`;
+        default: // Wavy long
+          return grey + `
+            <rect x="14" y="12" width="20" height="8" fill="${col}" opacity="${opacity}"/>
+            <rect x="11" y="15" width="5"  height="28" fill="${col}" opacity="${opacity*0.9}"/>
+            <rect x="32" y="15" width="5"  height="28" fill="${col}" opacity="${opacity*0.9}"/>
+            <rect x="13" y="13" width="22" height="4"  fill="${col}" opacity="${opacity}"/>`;
+      }
+    } else {
+      switch (style) {
+        case 0: // Short
+          return grey + `<rect x="14" y="12" width="20" height="6" fill="${col}" opacity="${opacity}"/>
+                         <rect x="13" y="14" width="22" height="4" fill="${col}" opacity="${opacity}"/>`;
+        case 1: // Side part
+          return grey + `<rect x="14" y="12" width="20" height="7" fill="${col}" opacity="${opacity}"/>
+                         <rect x="14" y="13" width="10" height="5" fill="${col}" opacity="${opacity}"/>
+                         <rect x="12" y="16" width="3"  height="8" fill="${col}" opacity="${opacity}"/>`;
+        case 2: // Buzzcut
+          return grey + `<rect x="15" y="13" width="18" height="4" fill="${col}" opacity="${opacity*0.7}"/>`;
+        case 3: // Medium swept
+          return grey + `<rect x="13" y="11" width="22" height="8" fill="${col}" opacity="${opacity}"/>
+                         <rect x="12" y="15" width="4"  height="5" fill="${col}" opacity="${opacity}"/>`;
+        default: // Bald/very short
+          return isOld
+            ? `<rect x="16" y="13" width="16" height="3" fill="${col}" opacity="0.3"/>`
+            : grey + `<rect x="15" y="12" width="18" height="5" fill="${col}" opacity="${opacity*0.8}"/>`;
+      }
+    }
+  }
+
+  function shadeColor(hex, amount) {
+    const num = parseInt(hex.replace('#',''), 16);
+    const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+    const g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amount));
+    const b = Math.min(255, Math.max(0, (num & 0xff) + amount));
+    return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+  }
+
+  // ── Passport photo (smaller, grayscale-ish) ───────────────
+  function renderPassportPhoto(person) {
+    const r = seededRand(person.id.split('').reduce((a,c)=>a+c.charCodeAt(0),42));
+    const countryId = person.nationality.id;
+    const skins     = SKIN_TONES[countryId] || SKIN_TONES.dieon;
+    const skin      = shadeColor(skins[Math.floor(r() * skins.length)], -20);
+    const hairCol   = shadeColor(HAIR_COLORS[Math.floor(r() * HAIR_COLORS.length)], -10);
+    const isFemale  = person.gender === "female";
+    const hairStyle = isFemale ? Math.floor(r() * 4) : Math.floor(r() * 5);
+    const isOld     = person.age > 55;
+
+    const W = 28, H = 34;
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="image-rendering:pixelated;width:56px;height:68px;display:block;">`;
+    svg += `<rect width="${W}" height="${H}" fill="#d8cfc0"/>`;
+    // Face
+    svg += `<rect x="7" y="9" width="14" height="17" fill="${skin}"/>`;
+    svg += `<rect x="6" y="13" width="2" height="8" fill="${skin}"/>`;
+    svg += `<rect x="20" y="13" width="2" height="8" fill="${skin}"/>`;
+    svg += `<rect x="9" y="25" width="10" height="3" fill="${skin}"/>`;
+    // Neck
+    svg += `<rect x="11" y="27" width="6" height="4" fill="${skin}"/>`;
+    // Shirt
+    svg += `<rect x="4" y="29" width="20" height="5" fill="#a0a8b0"/>`;
+    // Eyes
+    svg += `<rect x="9" y="15" width="4" height="3" fill="#d8d0c0"/>`;
+    svg += `<rect x="15" y="15" width="4" height="3" fill="#d8d0c0"/>`;
+    svg += `<rect x="10" y="16" width="2" height="1" fill="#181808"/>`;
+    svg += `<rect x="16" y="16" width="2" height="1" fill="#181808"/>`;
+    // Mouth
+    svg += `<rect x="11" y="22" width="6" height="1" fill="${shadeColor(skin,-40)}"/>`;
+    // Hair
+    svg += renderHairSmall(isFemale, hairStyle, hairCol, isOld);
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderHairSmall(isFemale, style, col, isOld) {
+    const op = isOld ? 0.5 : 1;
+    if (isFemale) {
+      if (style <= 1) return `<rect x="7" y="5" width="14" height="6" fill="${col}" opacity="${op}"/>
+                              <rect x="5" y="9" width="3" height="18" fill="${col}" opacity="${op}"/>
+                              <rect x="20" y="9" width="3" height="18" fill="${col}" opacity="${op}"/>`;
+      return `<rect x="7" y="5" width="14" height="6" fill="${col}" opacity="${op}"/>
+              <rect x="5" y="9" width="3" height="12" fill="${col}" opacity="${op}"/>
+              <rect x="20" y="9" width="3" height="12" fill="${col}" opacity="${op}"/>`;
+    } else {
+      return `<rect x="7" y="5" width="14" height="5" fill="${col}" opacity="${op}"/>`;
+    }
+  }
+
+  return { renderPortrait, renderPassportPhoto };
+
+})();
+
+
+// ====== js/person-generator.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Person Generator v2
+//  Dates cohérentes — passeport délivré après l'âge adulte
+//  Affichage de la date du jeu dans l'UI
+// ============================================================
+
+const PersonGenerator = (() => {
+
+  const rand  = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randN = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const randF = () => Math.random();
+
+  // ── Date du jeu ────────────────────────────────────────────
+  function getGameDate(dayNumber) {
+    const base = new Date(2091, 3, 7); // 7 avril 2091
+    base.setDate(base.getDate() + dayNumber - 1);
+    return base;
+  }
+
+  const MONTH_FR = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  const MONTH_FULL = ["JANVIER","FÉVRIER","MARS","AVRIL","MAI","JUIN","JUILLET","AOÛT","SEPTEMBRE","OCTOBRE","NOVEMBRE","DÉCEMBRE"];
+
+  function formatDate(d) {
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${dd}/${mm}/${d.getFullYear()}`;
+  }
+
+  function formatDateLong(d) {
+    return `${String(d.getDate()).padStart(2,'0')} ${MONTH_FR[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function formatGameDateDisplay(d) {
+    return `${d.getDate()} ${MONTH_FULL[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function addDays(date, n) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function generatePassportNumber() {
+    const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    let s = "";
+    for (let i = 0; i < 2; i++) s += letters[randN(0, letters.length-1)];
+    s += "-";
+    for (let i = 0; i < 6; i++) s += randN(0, 9);
+    return s;
+  }
+
+  // ── Name for country ───────────────────────────────────────
+  function getName(countryId, gender) {
+    const names = GAMEDATA.namesByCountry[countryId] || GAMEDATA.namesByCountry.dieon;
+    const firstName = rand(names[gender] || names.male);
+    const lastName  = rand(names.last);
+    return { firstName, lastName };
+  }
+
+  // ── Core generator ─────────────────────────────────────────
+  function generate(dayNumber, currentRules, forceViolation = null) {
+    const gameDate  = getGameDate(dayNumber);
+    const gender    = randF() > 0.45 ? "male" : "female";
+
+    // Pick foreign country (never Dieon — Dieon citizens don't use this border)
+    const foreignCountries = GAMEDATA.countries.filter(c => !c.home);
+    const country   = rand(foreignCountries);
+
+    const { firstName, lastName } = getName(country.id, gender);
+    const occupation = rand(GAMEDATA.occupations);
+    const height     = randN(152, 198);
+
+    // ── Dates cohérentes ──────────────────────────────────────
+    // DOB: person is 18-72 ans
+    const age       = randN(18, 72);
+    const dobYear   = gameDate.getFullYear() - age;
+    const dobMonth  = randN(0, 11);
+    const dobDay    = randN(1, 28);
+    const dob       = new Date(dobYear, dobMonth, dobDay);
+
+    // Passeport délivré: TOUJOURS après les 18 ans du porteur ET avant la date du jeu
+    // Durée de validité passeport: 10 ans standard
+    const adultDate    = new Date(dobYear + 18, dobMonth, dobDay);
+    // Dernière date de délivrance possible = aujourd'hui (jeu)
+    const passIssuedMax = new Date(gameDate); passIssuedMax.setDate(passIssuedMax.getDate() - 1);
+    // On émet entre il y a 0-10 ans
+    const issuedDaysAgo = randN(30, 365*10);
+    const passIssued    = addDays(gameDate, -issuedDaysAgo);
+    // S'assurer que délivré APRÈS 18 ans
+    const passIssuedFinal = passIssued < adultDate ? addDays(adultDate, randN(0, 365)) : passIssued;
+
+    // Expiration passeport = émission + 10 ans
+    const passportExpiredForce = forceViolation === "passport_expired";
+    const passportExpiredRandom = forceViolation === null && randF() < 0.08;
+    const passportExpired = passportExpiredForce || passportExpiredRandom;
+    const passExpiry = passportExpired
+      ? addDays(gameDate, -randN(1, 180))   // expiré depuis 1-180 jours
+      : addDays(passIssuedFinal, 365*10);   // valide 10 ans
+
+    // ── Visa ──────────────────────────────────────────────────
+    const visaType    = rand(GAMEDATA.visaTypes);
+    const visaExpiredForce  = forceViolation === "visa_expired";
+    const visaExpiredRandom = forceViolation === null && randF() < 0.07;
+    const visaExpired = visaExpiredForce || visaExpiredRandom;
+
+    // Issue: dans le passé, expiry = issue + durée type
+    const visaIssuedDaysAgo = visaExpired
+      ? randN(visaType.duration + 1, visaType.duration + 90)
+      : randN(1, visaType.duration - 1);
+    const visaIssue  = addDays(gameDate, -visaIssuedDaysAgo);
+    const visaExpiry = addDays(visaIssue, visaType.duration);
+
+    // ── Permis de travail ──────────────────────────────────────
+    const laborJobs = ["Ingénieur","Médecin","Mécanicien","Agriculteur","Infirmier","Cuisinier","Architecte","Ouvrier","Mineur","Pilote"];
+    const needsWP   = laborJobs.includes(occupation);
+    const hasWorkPermit = needsWP ? randF() > 0.25 : false;
+    const wpExpiry   = hasWorkPermit ? addDays(gameDate, randN(30, 365)) : null;
+
+    // ── Casier / Recherché ─────────────────────────────────────
+    const hasCriminalRecord = forceViolation === "criminal" || (forceViolation === null && randF() < 0.06);
+    const isWanted = forceViolation === "wanted" || (forceViolation === null && randF() < 0.04);
+    let wantedEntry = null;
+    if (isWanted) wantedEntry = rand(GAMEDATA.wantedList);
+
+    // ── Accréditation presse ───────────────────────────────────
+    const isJournalist = occupation === "Journaliste";
+    const hasPressAccred = isJournalist && randF() > 0.3;
+    const pressAccredExpiry = hasPressAccred ? addDays(gameDate, randN(10, 180)) : null;
+
+    // ── Événement spécial ──────────────────────────────────────
+    let specialEvent = null;
+    const bannedCountry = currentRules.bannedCountries && currentRules.bannedCountries.includes(country.id);
+    if (!bannedCountry && forceViolation === null) {
+      for (const ev of GAMEDATA.specialEvents) {
+        if (randF() < ev.chance) { specialEvent = ev; break; }
+      }
+    }
+
+    // ── Calcul violations ──────────────────────────────────────
+    const violations = [];
+
+    if (passportExpired)
+      violations.push({ code: "passport_expired", label: "Passeport expiré" });
+
+    if (bannedCountry)
+      violations.push({ code: "banned_country", label: `${country.name} est un pays interdit` });
+
+    if (currentRules.visaRequiredFrom && currentRules.visaRequiredFrom.includes(country.id)) {
+      // Noob Corp is always exempt
+      if (country.id !== "noopcorp" || !currentRules.noopcorpVIP) {
+        const noVisa = forceViolation === "no_visa" || randF() < 0.15;
+        if (noVisa) violations.push({ code: "no_visa", label: "Visa obligatoire non fourni" });
+        else if (visaExpired) violations.push({ code: "visa_expired", label: "Visa expiré" });
+      }
+    }
+
+    if (currentRules.requireWorkPermit && needsWP && !hasWorkPermit)
+      violations.push({ code: "no_work_permit", label: "Permis de travail requis" });
+
+    if (currentRules.criminalCheck && hasCriminalRecord)
+      violations.push({ code: "criminal_record", label: "Casier judiciaire enregistré" });
+
+    if (currentRules.heightCheck && currentRules.minHeight && height < currentRules.minHeight && needsWP)
+      violations.push({ code: "height_fail", label: `Taille insuffisante (${height}cm < ${currentRules.minHeight}cm)` });
+
+    if (isWanted)
+      violations.push({ code: "wanted", label: "Personne recherchée par INTERPOL-Dieon" });
+
+    if (currentRules.pressAccredRequired && isJournalist && !hasPressAccred)
+      violations.push({ code: "no_press_accred", label: "Accréditation de presse manquante" });
+
+    if (currentRules.bannedOccupationsByCountry) {
+      const banned = currentRules.bannedOccupationsByCountry[country.id];
+      if (banned && banned.includes(occupation))
+        violations.push({ code: "banned_occupation", label: `Profession "${occupation}" interdite depuis ${country.name}` });
+    }
+
+    // Noob Corp VIP override: never violations for best ally
+    const isNoobCorp = country.id === "noopcorp";
+    const effectiveViolations = (isNoobCorp && currentRules.noopcorpVIP)
+      ? violations.filter(v => v.code === "passport_expired" || v.code === "wanted")
+      : violations;
+
+    const shouldApprove = effectiveViolations.length === 0;
+
+    // ── Mood ───────────────────────────────────────────────────
+    const mood = effectiveViolations.length > 0
+      ? rand(["nervous","sweating","avoiding_eye_contact"])
+      : rand(["calm","friendly","tired","bored","calm","friendly"]);
+
+    // ── Entry reasons ──────────────────────────────────────────
+    const entryReasons = {
+      work:    ["Contrat de travail signé à Shéoc.","Mon employeur m'attend à la capitale.","Poste de technicien confirmé."],
+      tourist: ["Je visite la capitale Shéoc.","Vacances de deux semaines.","Je rends visite à des amis dionéens."],
+      transit: ["En transit vers Proland.","Correspondance demain matin à l'aéroport.","Je passe juste la nuit."],
+      student: ["Bourse d'études à l'Université de Shéoc.","Programme d'échange confirmé."],
+      medical: ["Traitement médical à l'Hôpital Central.","Rendez-vous spécialisé à Shéoc."],
+      diplo:   ["Mission diplomatique officielle.","Conférence internationale à Shéoc."],
+    };
+    const entryReason = rand(entryReasons[visaType.id] || entryReasons.tourist);
+
+    const uniqueId = Math.random().toString(36).substr(2, 9);
+
+    return {
+      id: uniqueId,
+      firstName, lastName,
+      fullName: `${firstName} ${lastName}`,
+      gender, age, dob: formatDate(dob), height,
+      occupation, nationality: country,
+
+      passport: {
+        number:  generatePassportNumber(),
+        issued:  formatDate(passIssuedFinal),
+        expiry:  formatDate(passExpiry),
+        expired: passportExpired,
+        country,
+      },
+
+      visa: {
+        type:    visaType,
+        number:  "V" + country.name.substring(0,2).toUpperCase() + "-" + randN(100000, 999999),
+        issued:  formatDate(visaIssue),
+        expiry:  formatDate(visaExpiry),
+        expired: visaExpired,
+        entries: rand(["SIMPLE","MULTIPLE"]),
+      },
+
+      workPermit: hasWorkPermit ? {
+        number: "PT-" + country.name.substring(0,2).toUpperCase() + randN(10000, 99999),
+        expiry: formatDate(wpExpiry),
+        valid:  true,
+      } : null,
+
+      pressAccred: hasPressAccred ? {
+        number:  "PRESS-" + randN(1000, 9999),
+        org:     rand(["Agence Centrale de Presse","Journal de Shéoc","Tribune Nord","Noob Corp Media","Radio Libre"]),
+        expiry:  formatDate(pressAccredExpiry),
+      } : null,
+
+      hasCriminalRecord,
+      criminalDetails: hasCriminalRecord
+        ? rand(["Contrebande (2087)","Fraude (2088)","Agression (2086)","Évasion fiscale (2089)","Falsification de documents (2090)"])
+        : null,
+      isWanted, wantedEntry,
+      violations: effectiveViolations,
+      shouldApprove,
+      specialEvent,
+      entryReason, mood,
+    };
+  }
+
+  return { generate, getGameDate, formatDate, formatGameDateDisplay };
+
+})();
+
+
+// ====== js/document-renderer.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Document Renderer v2
+// ============================================================
+
+const DocumentRenderer = (() => {
+
+  function renderPassport(person) {
+    const p = person.passport;
+    const expired = p.expired ? ' doc-expired' : '';
+    const pc = GAMEDATA.passportColors[p.country.id] || { cover: "#1a1a2a", accent: "#6080b0" };
+    const photo = CharacterRenderer.renderPassportPhoto(person);
+
+    return `
+    <div class="doc passport${expired}" data-doc="passport" style="--pass-cover:${pc.cover};--pass-accent:${pc.accent}">
+      <div class="pass-cover-bar"></div>
+      <div class="doc-header">
+        <span class="doc-flag">${p.country.flag}</span>
+        <div>
+          <div class="doc-country">${p.country.name.toUpperCase()}</div>
+          <div class="doc-title">PASSEPORT / PASSPORT</div>
+        </div>
+        <div class="doc-seal pass-seal">✦</div>
+      </div>
+      <div class="doc-photo-row">
+        <div class="doc-photo pass-photo">${photo}</div>
+        <div class="doc-main-info">
+          <div class="doc-field">
+            <span class="doc-label">NOM / SURNAME</span>
+            <span class="doc-value name">${person.lastName.toUpperCase()}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">PRÉNOM / GIVEN NAMES</span>
+            <span class="doc-value name">${person.firstName.toUpperCase()}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">DATE DE NAISSANCE</span>
+            <span class="doc-value">${person.dob}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">NATIONALITÉ</span>
+            <span class="doc-value">${p.country.name}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">SEXE / TAILLE</span>
+            <span class="doc-value">${person.gender === 'male' ? 'M' : 'F'} / ${person.height} cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="doc-bottom">
+        <div class="doc-field-row">
+          <div class="doc-field">
+            <span class="doc-label">N° PASSEPORT</span>
+            <span class="doc-value mono">${p.number}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">DÉLIVRÉ LE</span>
+            <span class="doc-value">${p.issued}</span>
+          </div>
+          <div class="doc-field ${p.expired ? 'expired-field' : ''}">
+            <span class="doc-label">EXPIRE LE</span>
+            <span class="doc-value">${p.expiry}${p.expired ? ' ⚠' : ''}</span>
+          </div>
+        </div>
+        <div class="doc-mrz">
+          <span class="mrz-line">P&lt;${p.country.name.substring(0,3).toUpperCase().replace(/\s/g,'')}&lt;&lt;${person.lastName.toUpperCase().replace(/\s/g,'')}&lt;&lt;${person.firstName.toUpperCase().replace(/\s/g,'')}&lt;&lt;&lt;&lt;&lt;&lt;</span>
+          <span class="mrz-line">${p.number.replace('-','')}&lt;${p.country.name.substring(0,3).toUpperCase().replace(/\s/g,'')}${generateMRZ(20)}</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderVisa(person) {
+    const v = person.visa;
+    const expired = v.expired ? ' doc-expired' : '';
+    const color = v.type.color;
+    return `
+    <div class="doc visa${expired}" data-doc="visa" style="--visa-color:${color}">
+      <div class="visa-stripe"></div>
+      <div class="doc-header">
+        <div>
+          <div class="doc-title visa-title">VISA — ${v.type.label}</div>
+          <div class="visa-subtitle">RÉPUBLIQUE DE DIEON — MINISTÈRE DES AFFAIRES ÉTRANGÈRES</div>
+        </div>
+        <div class="visa-type-badge">${v.type.label}</div>
+      </div>
+      <div class="visa-body">
+        <div class="doc-field">
+          <span class="doc-label">TITULAIRE</span>
+          <span class="doc-value">${person.lastName.toUpperCase()}, ${person.firstName}</span>
+        </div>
+        <div class="doc-field-row">
+          <div class="doc-field">
+            <span class="doc-label">N° VISA</span>
+            <span class="doc-value mono">${v.number}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">ENTRÉES</span>
+            <span class="doc-value">${v.entries}</span>
+          </div>
+        </div>
+        <div class="doc-field-row">
+          <div class="doc-field">
+            <span class="doc-label">ÉMIS LE</span>
+            <span class="doc-value">${v.issued}</span>
+          </div>
+          <div class="doc-field ${v.expired ? 'expired-field' : ''}">
+            <span class="doc-label">VALIDE JUSQU'AU</span>
+            <span class="doc-value">${v.expiry}${v.expired ? ' ⚠' : ''}</span>
+          </div>
+        </div>
+        <div class="doc-field">
+          <span class="doc-label">OBJET DU SÉJOUR</span>
+          <span class="doc-value italic">${person.entryReason}</span>
+        </div>
+      </div>
+      <div class="visa-watermark">${v.type.label}</div>
+    </div>`;
+  }
+
+  function renderWorkPermit(person) {
+    if (!person.workPermit) {
+      return `<div class="doc work-permit missing"><div class="doc-missing-label">⚠ PERMIS DE TRAVAIL ABSENT</div></div>`;
+    }
+    const wp = person.workPermit;
+    return `
+    <div class="doc work-permit" data-doc="work-permit">
+      <div class="doc-header wp-header">
+        <div class="wp-icon">📋</div>
+        <div>
+          <div class="doc-title">PERMIS DE TRAVAIL</div>
+          <div class="doc-subtitle">MINISTÈRE DU TRAVAIL — DIEON</div>
+        </div>
+      </div>
+      <div class="wp-body">
+        <div class="doc-field">
+          <span class="doc-label">TRAVAILLEUR</span>
+          <span class="doc-value">${person.fullName.toUpperCase()}</span>
+        </div>
+        <div class="doc-field">
+          <span class="doc-label">PROFESSION AUTORISÉE</span>
+          <span class="doc-value">${person.occupation}</span>
+        </div>
+        <div class="doc-field-row">
+          <div class="doc-field">
+            <span class="doc-label">N° PERMIS</span>
+            <span class="doc-value mono">${wp.number}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">VALIDE JUSQU'AU</span>
+            <span class="doc-value">${wp.expiry}</span>
+          </div>
+        </div>
+        <div class="wp-stamp">VALIDÉ ✓</div>
+      </div>
+    </div>`;
+  }
+
+  function renderPressAccred(person) {
+    if (!person.pressAccred) {
+      return `<div class="doc press-accred missing"><div class="doc-missing-label">⚠ ACCRÉDITATION PRESSE ABSENTE</div></div>`;
+    }
+    const pa = person.pressAccred;
+    return `
+    <div class="doc press-accred" data-doc="press">
+      <div class="doc-header">
+        <div class="wp-icon">📰</div>
+        <div>
+          <div class="doc-title">ACCRÉDITATION DE PRESSE</div>
+          <div class="doc-subtitle">${pa.org}</div>
+        </div>
+      </div>
+      <div class="wp-body">
+        <div class="doc-field">
+          <span class="doc-label">JOURNALISTE</span>
+          <span class="doc-value">${person.fullName.toUpperCase()}</span>
+        </div>
+        <div class="doc-field-row">
+          <div class="doc-field">
+            <span class="doc-label">N° ACCRÉDITATION</span>
+            <span class="doc-value mono">${pa.number}</span>
+          </div>
+          <div class="doc-field">
+            <span class="doc-label">VALIDE JUSQU'AU</span>
+            <span class="doc-value">${pa.expiry}</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderCriminalRecord(person) {
+    if (!person.hasCriminalRecord) return '';
+    return `
+    <div class="doc criminal-record" data-doc="criminal">
+      <div class="criminal-header"><span>⚠</span> CASIER JUDICIAIRE ENREGISTRÉ</div>
+      <div class="doc-field">
+        <span class="doc-label">INFRACTION</span>
+        <span class="doc-value">${person.criminalDetails}</span>
+      </div>
+      <div class="doc-field">
+        <span class="doc-label">STATUT</span>
+        <span class="doc-value" style="color:#cc4422">PEINE PURGÉE — ACCÈS REFUSÉ</span>
+      </div>
+    </div>`;
+  }
+
+  function renderWantedNotice(person) {
+    if (!person.isWanted || !person.wantedEntry) return '';
+    const w = person.wantedEntry;
+    return `
+    <div class="doc wanted-notice" data-doc="wanted">
+      <div class="wanted-header">⚠ AVIS DE RECHERCHE ⚠</div>
+      <div class="wanted-body">
+        <div class="wanted-name">${w.lastName.toUpperCase()}, ${w.firstName}</div>
+        <div class="wanted-reason">Motif : <strong>${w.reason}</strong></div>
+        <div class="wanted-instruction">ARRÊTEZ — NE LAISSEZ PAS PASSER</div>
+      </div>
+    </div>`;
+  }
+
+  function renderEntrySlip(person) {
+    const moodIcon = {
+      calm: "😐", friendly: "🙂", tired: "😴", bored: "😑",
+      nervous: "😰", sweating: "😓", avoiding_eye_contact: "👀"
+    }[person.mood] || "😐";
+
+    const moodLabel = {
+      calm: "Calme", friendly: "Amical", tired: "Fatigué", bored: "Ennuyé",
+      nervous: "⚠ Nerveux", sweating: "⚠ Transpire", avoiding_eye_contact: "⚠ Regard fuyant"
+    }[person.mood] || "Neutre";
+
+    return `
+    <div class="doc entry-slip" data-doc="slip">
+      <div class="doc-title slip-title">DÉCLARATION D'ENTRÉE — POSTE EST SECT. 7</div>
+      <div class="slip-body">
+        <div class="doc-field">
+          <span class="doc-label">MOTIF DÉCLARÉ</span>
+          <span class="doc-value italic">"${person.entryReason}"</span>
+        </div>
+        <div class="doc-field">
+          <span class="doc-label">PROFESSION</span>
+          <span class="doc-value">${person.occupation}</span>
+        </div>
+        <div class="doc-field">
+          <span class="doc-label">PAYS D'ORIGINE</span>
+          <span class="doc-value">${person.nationality.flag} ${person.nationality.name}</span>
+        </div>
+        <div class="doc-field">
+          <span class="doc-label">COMPORTEMENT OBSERVÉ</span>
+          <span class="doc-value">${moodIcon} ${moodLabel}</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function generateMRZ(n) {
+    let s = "";
+    const chars = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ<";
+    for (let i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function renderDocumentPack(person, rules) {
+    let html = '';
+    html += renderPassport(person);
+    html += renderEntrySlip(person);
+
+    if (rules.visaRequiredFrom && rules.visaRequiredFrom.includes(person.nationality.id)) {
+      html += renderVisa(person);
+    }
+
+    if (rules.requireWorkPermit) {
+      const laborJobs = ["Ingénieur","Médecin","Mécanicien","Agriculteur","Infirmier","Cuisinier","Architecte","Ouvrier","Mineur","Pilote"];
+      if (laborJobs.includes(person.occupation)) {
+        html += renderWorkPermit(person);
+      }
+    }
+
+    if (rules.pressAccredRequired && person.occupation === "Journaliste") {
+      html += renderPressAccred(person);
+    }
+
+    if (rules.criminalCheck && person.hasCriminalRecord) {
+      html += renderCriminalRecord(person);
+    }
+
+    if (person.isWanted) {
+      html += renderWantedNotice(person);
+    }
+
+    return html;
+  }
+
+  return { renderDocumentPack, renderPassport, renderVisa, renderWorkPermit };
+
+})();
+
+
+// ====== js/sound-engine.js ======
+// ============================================================
+//  BORDER CONTROL - Sound Engine
+//  Web Audio API procedural sounds — no files needed
+// ============================================================
+
+const SoundEngine = (() => {
+
+  let ctx = null;
+  let enabled = true;
+  let masterVolume = 0.5;
+  let bgmGain = null;
+  let bgmOscillators = [];
+
+  function getCtx() {
+    if (!ctx) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+    }
+    return ctx;
+  }
+
+  function resume() {
+    const c = getCtx();
+    if (c && c.state === "suspended") c.resume();
+  }
+
+  // ── Generic tone builder ────────────────────────────────────
+  function tone(freq, type, duration, volume, delay = 0, detune = 0) {
+    if (!enabled) return;
+    const c = getCtx();
+    if (!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.connect(g);
+    g.connect(c.destination);
+    o.type    = type;
+    o.frequency.setValueAtTime(freq, c.currentTime + delay);
+    o.detune.setValueAtTime(detune, c.currentTime + delay);
+    g.gain.setValueAtTime(0, c.currentTime + delay);
+    g.gain.linearRampToValueAtTime(volume * masterVolume, c.currentTime + delay + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
+    o.start(c.currentTime + delay);
+    o.stop(c.currentTime + delay + duration + 0.05);
+  }
+
+  function noise(duration, volume, delay = 0) {
+    if (!enabled) return;
+    const c = getCtx();
+    if (!c) return;
+    const bufLen = c.sampleRate * duration;
+    const buf    = c.createBuffer(1, bufLen, c.sampleRate);
+    const data   = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const g = c.createGain();
+    const f = c.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 800;
+    src.connect(f);
+    f.connect(g);
+    g.connect(c.destination);
+    g.gain.setValueAtTime(0, c.currentTime + delay);
+    g.gain.linearRampToValueAtTime(volume * masterVolume, c.currentTime + delay + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
+    src.start(c.currentTime + delay);
+    src.stop(c.currentTime + delay + duration + 0.05);
+  }
+
+  // ── Sound effects ──────────────────────────────────────────
+
+  function stamp(type) {
+    resume();
+    if (type === "approve") {
+      // Deep thud + satisfying resonance
+      noise(0.06, 0.4);
+      tone(80,  "sine",   0.2, 0.3, 0.01);
+      tone(160, "sine",   0.15, 0.15, 0.02);
+    } else {
+      // Sharp harsh thud
+      noise(0.08, 0.5);
+      tone(55,  "sawtooth", 0.25, 0.3, 0.01);
+      tone(45,  "square",   0.2,  0.2, 0.02);
+    }
+  }
+
+  function paperRustle() {
+    resume();
+    noise(0.12, 0.12);
+    tone(2000 + Math.random()*500, "sine", 0.05, 0.05, 0);
+  }
+
+  function typingBeep() {
+    resume();
+    tone(880 + Math.random()*200, "square", 0.04, 0.04);
+  }
+
+  function alert() {
+    resume();
+    tone(880, "square", 0.08, 0.2, 0);
+    tone(660, "square", 0.08, 0.2, 0.1);
+    tone(880, "square", 0.08, 0.2, 0.2);
+  }
+
+  function error() {
+    resume();
+    tone(220, "sawtooth", 0.3, 0.3, 0);
+    tone(180, "sawtooth", 0.3, 0.25, 0.05);
+  }
+
+  function success() {
+    resume();
+    tone(523, "sine", 0.1, 0.2, 0);
+    tone(659, "sine", 0.1, 0.2, 0.1);
+    tone(784, "sine", 0.15, 0.2, 0.2);
+  }
+
+  function doorKnock() {
+    resume();
+    for (let i = 0; i < 3; i++) {
+      noise(0.05, 0.3, i * 0.25);
+      tone(100, "sine", 0.08, 0.2, i * 0.25);
+    }
+  }
+
+  function coinDrop() {
+    resume();
+    tone(1200, "sine", 0.05, 0.3, 0);
+    tone(900,  "sine", 0.08, 0.2, 0.05);
+    tone(600,  "sine", 0.12, 0.15, 0.1);
+  }
+
+  function clockTick() {
+    resume();
+    noise(0.015, 0.2);
+    tone(1800, "square", 0.015, 0.1);
+  }
+
+  function dayEnd() {
+    resume();
+    // Descending minor chord
+    const notes = [523, 466, 415, 370];
+    notes.forEach((n, i) => tone(n, "sine", 0.4, 0.2, i * 0.15));
+  }
+
+  function achievement() {
+    resume();
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((n, i) => {
+      tone(n,     "sine",   0.2, 0.25, i * 0.12);
+      tone(n * 2, "sine",   0.1, 0.1,  i * 0.12);
+    });
+  }
+
+  // ── Ambient BGM ────────────────────────────────────────────
+  function startBGM() {
+    if (!enabled) return;
+    stopBGM();
+    const c = getCtx();
+    if (!c) return;
+    resume();
+
+    bgmGain = c.createGain();
+    bgmGain.gain.value = 0.03 * masterVolume;
+    bgmGain.connect(c.destination);
+
+    // Drone layer
+    const frequencies = [55, 82.5, 110, 164];
+    frequencies.forEach(f => {
+      const o = c.createOscillator();
+      o.type = "sine";
+      o.frequency.value = f;
+      o.connect(bgmGain);
+      o.start();
+      bgmOscillators.push(o);
+    });
+
+    // Subtle beating between detuned oscillators
+    const o2 = c.createOscillator();
+    o2.type = "sine";
+    o2.frequency.value = 55.5;
+    o2.connect(bgmGain);
+    o2.start();
+    bgmOscillators.push(o2);
+  }
+
+  function stopBGM() {
+    bgmOscillators.forEach(o => { try { o.stop(); } catch(e) {} });
+    bgmOscillators = [];
+    if (bgmGain) { bgmGain.disconnect(); bgmGain = null; }
+  }
+
+  function setEnabled(v) {
+    enabled = v;
+    if (!v) stopBGM();
+  }
+
+  function setVolume(v) {
+    masterVolume = v;
+    if (bgmGain) bgmGain.gain.value = 0.03 * v;
+  }
+
+  return {
+    stamp, paperRustle, typingBeep, alert, error, success,
+    doorKnock, coinDrop, clockTick, dayEnd, achievement,
+    startBGM, stopBGM, setEnabled, setVolume,
+  };
+
+})();
+
+
+// ====== js/game-engine.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Game Engine v2
+// ============================================================
+
+const GameEngine = (() => {
+
+  let state = null;
+
+  function getDefaultState() {
+    return {
+      screen: "intro",
+      day: 1, maxDays: 5,
+      score: 0, credits: 200,
+      salaryToday: 0, errorsToday: 0,
+      processedToday: 0, totalProcessed: 0,
+      totalApproved: 0, totalDenied: 0, totalErrors: 0,
+      streakCorrect: 0,
+      currentPerson: null, queue: [],
+      log: [],
+      rules: null, briefingRead: false,
+      gameOver: false, gameOverReason: null,
+      pendingEvent: null,
+      stamps: { approve: 0, deny: 0 },
+      warnings: 0,
+      achievements: [],
+      soundEnabled: true,
+    };
+  }
+
+  function init() {
+    state = getDefaultState();
+    state.rules = getRulesForDay(1);
+    return state;
+  }
+
+  function getRulesForDay(day) {
+    let rules = {};
+    for (let d = 1; d <= day; d++) {
+      if (GAMEDATA.dayRules[d]) Object.assign(rules, GAMEDATA.dayRules[d].rules);
+    }
+    return rules;
+  }
+
+  function fillQueue(count = 8) {
+    state.queue = [];
+    const forcedViolations = ["passport_expired","banned_country",null,null,null,null,null,null];
+    for (let i = 0; i < count; i++) {
+      const fv = forcedViolations[i] !== undefined ? forcedViolations[i] : null;
+      state.queue.push(PersonGenerator.generate(state.day, state.rules, fv));
+    }
+    state.queue = state.queue.sort(() => Math.random() - 0.5);
+    nextPerson();
+  }
+
+  function nextPerson() {
+    if (state.queue.length === 0) { state.currentPerson = null; return null; }
+    state.currentPerson = state.queue.shift();
+    state.pendingEvent  = state.currentPerson.specialEvent || null;
+    return state.currentPerson;
+  }
+
+  function decide(decision) {
+    const person = state.currentPerson;
+    if (!person) return null;
+    if (state.pendingEvent) return null;
+
+    const correct = (decision === "approve" && person.shouldApprove) ||
+                    (decision === "deny"    && !person.shouldApprove);
+
+    const scoreDelta = correct
+      ? (decision === "approve" ? GAMEDATA.scoring.correctApprove : GAMEDATA.scoring.correctDeny)
+      : (decision === "approve" ? GAMEDATA.scoring.wrongApprove   : GAMEDATA.scoring.wrongDeny);
+
+    state.score        += scoreDelta;
+    state.salaryToday  += correct ? GAMEDATA.salaryPerCorrect : 0;
+    state.processedToday++;
+    state.totalProcessed++;
+
+    if (decision === "approve") { state.totalApproved++; state.stamps.approve++; }
+    else { state.totalDenied++; state.stamps.deny++; }
+
+    if (!correct) {
+      state.errorsToday++; state.totalErrors++;
+      state.streakCorrect = 0; state.warnings++;
+    } else {
+      state.streakCorrect++;
+      checkAchievements();
+    }
+
+    const entry = { id: person.id, person, decision, correct, scoreDelta, violations: person.violations, timestamp: Date.now() };
+    state.log.push(entry);
+
+    if (state.warnings >= 3) { state.gameOver = true; state.gameOverReason = "fired"; }
+
+    if (state.queue.length > 0) nextPerson();
+    else state.currentPerson = null;
+
+    return entry;
+  }
+
+  function resolveEvent(action) {
+    const ev = state.pendingEvent;
+    state.pendingEvent = null;
+    if (!ev) return null;
+
+    let result = { action, message: "", scoreDelta: 0 };
+
+    switch (action) {
+      case "bribe_accept":
+        if (Math.random() < 0.45) {
+          result.message = "Pris sur le fait ! Le superviseur a tout vu. Avertissement.";
+          result.scoreDelta = GAMEDATA.scoring.bribeRisk;
+          state.warnings++;
+        } else {
+          result.message = "Transaction discrète réussie.";
+          result.scoreDelta = 0; state.credits += 200;
+        }
+        break;
+      case "bribe_reject":
+        result.message = "Refus signalé. +5 pts de crédibilité.";
+        result.scoreDelta = 15;
+        break;
+      case "bribe_ignore":
+        result.message = "Vous ignorez l'offre. Pas de trace.";
+        result.scoreDelta = 0;
+        break;
+      case "refugee_pass":
+        result.message = "Infraction notée. Mais peut-être avez-vous fait le bon choix.";
+        result.scoreDelta = GAMEDATA.scoring.refugeePass;
+        state.warnings++;
+        break;
+      case "refugee_report":
+        result.message = "L'Agence des Réfugiés prend en charge. Protocole respecté.";
+        result.scoreDelta = GAMEDATA.scoring.refugeeReport;
+        break;
+      case "refugee_deny":
+        result.message = "Refus selon le règlement en vigueur.";
+        result.scoreDelta = 0;
+        break;
+      case "officer_comply":
+        result.message = "L'agent de Noob Corp agit. Allié prioritaire.";
+        result.scoreDelta = GAMEDATA.scoring.officerComply;
+        break;
+      case "officer_badge":
+        if (Math.random() < 0.55) {
+          result.message = "Badge authentique. Noob Corp confirme. Bonne décision.";
+          result.scoreDelta = 12;
+        } else {
+          result.message = "Faux badge ! L'individu s'est enfui. Pénalité.";
+          result.scoreDelta = GAMEDATA.scoring.officerBadgeFail;
+        }
+        break;
+      case "spy_detain":
+        result.message = "Espion Vassii neutralisé ! La sécurité vous félicite.";
+        result.scoreDelta = GAMEDATA.scoring.spyDetain;
+        break;
+      case "spy_ignore":
+        result.message = "L'individu est passé... C'était peut-être un espion. Pénalité.";
+        result.scoreDelta = GAMEDATA.scoring.spyIgnore;
+        break;
+    }
+
+    state.score       += result.scoreDelta;
+    state.salaryToday += Math.max(0, result.scoreDelta);
+    return result;
+  }
+
+  function endDay() {
+    const bonus  = state.errorsToday === 0 ? GAMEDATA.baseBonus : 0;
+    const earned = state.salaryToday + bonus;
+    state.credits += earned;
+
+    const summary = {
+      day: state.day, processed: state.processedToday,
+      errors: state.errorsToday, salary: state.salaryToday,
+      bonus, earned, totalCredits: state.credits, warnings: state.warnings,
+      story: GAMEDATA.dayRules[state.day]?.story || "",
+    };
+
+    state.day++;
+    state.salaryToday = 0; state.errorsToday = 0; state.processedToday = 0;
+    state.briefingRead = false;
+
+    if (state.day > state.maxDays) {
+      state.gameOver = true; state.gameOverReason = "completed";
+    } else {
+      state.rules  = getRulesForDay(state.day);
+      state.screen = "endday";
+    }
+
+    return summary;
+  }
+
+  function checkAchievements() {
+    const defs = [
+      { id: "streak5",    label: "5 décisions parfaites de suite !",   cond: () => state.streakCorrect >= 5 },
+      { id: "streak10",   label: "10 décisions parfaites de suite !",  cond: () => state.streakCorrect >= 10 },
+      { id: "first50",    label: "50 personnes traitées !",            cond: () => state.totalProcessed >= 50 },
+      { id: "no_errors",  label: "Journée sans la moindre erreur !",   cond: () => state.errorsToday === 0 && state.processedToday >= 6 },
+      { id: "eagle",      label: "Aigle de Dieon : 0 erreur sur 5j",  cond: () => state.totalErrors === 0 && state.day >= 5 },
+      { id: "noob_vip",   label: "Allié prioritaire : Noob Corp x5",  cond: () => state.log.filter(e=>e.person.nationality.id==="noopcorp" && e.correct).length >= 5 },
+    ];
+    for (const a of defs) {
+      if (!state.achievements.find(x => x.id === a.id) && a.cond()) {
+        const ach = { id: a.id, label: a.label, day: state.day };
+        state.achievements.push(ach);
+        return ach;
+      }
+    }
+    return null;
+  }
+
+  function startDay() { state.briefingRead = true; state.screen = "game"; fillQueue(8 + state.day); }
+  function setScreen(s) { state.screen = s; }
+  function getState()        { return state; }
+  function getDayInfo()      { return GAMEDATA.dayRules[Math.min(state.day, state.maxDays)]; }
+  function getCurrentRules() { return state.rules; }
+  function getLog()          { return state.log; }
+
+  function save() { try { localStorage.setItem("dieon_save", JSON.stringify(state)); } catch(e) {} }
+  function load() {
+    try { const s = localStorage.getItem("dieon_save"); if (s) { state = JSON.parse(s); return true; } } catch(e) {}
+    return false;
+  }
+
+  return { init, getState, getDayInfo, getCurrentRules, getLog,
+           fillQueue, nextPerson, decide, resolveEvent, endDay, startDay,
+           setScreen, save, load, checkAchievements };
+
+})();
+
+
+// ====== js/ui-renderer.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — UI Renderer v2
+//  Pixel-art character panel + date display
+// ============================================================
+
+const UIRenderer = (() => {
+
+  let root = null;
+  function init(el) { root = el; }
+
+  // ── Intro ──────────────────────────────────────────────────
+  function showIntro() {
+    root.innerHTML = `
+    <div class="screen intro-screen">
+      <div class="intro-scanlines"></div>
+      <div class="intro-content">
+        <div class="intro-emblem">
+          <svg viewBox="0 0 60 60" width="80" height="80" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated">
+            <rect width="60" height="60" fill="#0a1020"/>
+            <rect x="27" y="4"  width="6" height="12" fill="#4080c8"/>
+            <rect x="24" y="14" width="12" height="4"  fill="#4080c8"/>
+            <rect x="18" y="18" width="24" height="28" fill="#2860a0"/>
+            <rect x="22" y="22" width="6"  height="6"  fill="#f0e060"/>
+            <rect x="32" y="22" width="6"  height="6"  fill="#f0e060"/>
+            <rect x="26" y="30" width="8"  height="12" fill="#f0e060"/>
+            <rect x="16" y="44" width="28" height="4"  fill="#4080c8"/>
+            <rect x="14" y="48" width="32" height="4"  fill="#2860a0"/>
+          </svg>
+        </div>
+        <div class="intro-republic">RÉPUBLIQUE DE DIEON</div>
+        <h1 class="intro-title">FRONTIÈRE<br>DE DIEON</h1>
+        <div class="intro-subtitle">Poste Est — Secteur 7 de Shéoc</div>
+        <div class="intro-year">7 AVRIL 2091</div>
+        <div class="intro-story">
+          Vassii n'a jamais accepté l'indépendance de Dieon.<br>
+          Vous êtes agent de contrôle aux frontières.<br>
+          Votre seule arme : les documents.
+        </div>
+        <button class="btn btn-primary intro-start" id="btn-start">▶ PRENDRE SON POSTE</button>
+        <div class="intro-ally">Allié principal : <span class="ally-name">Noob Corp</span> — Traité d'Amitié Perpétuelle actif</div>
+      </div>
+    </div>`;
+    document.getElementById("btn-start").addEventListener("click", () => {
+      SoundEngine.paperRustle();
+      GameController.startNewGame();
+    });
+  }
+
+  // ── Briefing ───────────────────────────────────────────────
+  function showBriefing(dayInfo, dayNumber) {
+    const rules = dayInfo.rules;
+    const gameDate = PersonGenerator.getGameDate(dayNumber);
+    const dateFmt  = PersonGenerator.formatGameDateDisplay(gameDate);
+
+    const banned = (rules.bannedCountries || []).map(id => {
+      const c = GAMEDATA.countries.find(x => x.id === id);
+      return c ? `${c.flag} ${c.name}` : id;
+    }).join(", ") || "Aucun";
+
+    const visaFrom = (rules.visaRequiredFrom || []).map(id => {
+      const c = GAMEDATA.countries.find(x => x.id === id);
+      return c ? `${c.flag} ${c.name}` : id;
+    }).join(", ") || "Aucun";
+
+    root.innerHTML = `
+    <div class="screen briefing-screen">
+      <div class="briefing-header">
+        <div class="briefing-left">
+          <div class="briefing-day-badge">JOUR ${dayNumber} / 5</div>
+          <div class="briefing-title">${dayInfo.title}</div>
+          <div class="briefing-date">📅 ${dateFmt}</div>
+        </div>
+        <div class="briefing-story">${dayInfo.story}</div>
+      </div>
+      <div class="briefing-body">
+        <div class="briefing-section briefing-bulletin">
+          <div class="section-label">📋 DIRECTIVES DU MINISTÈRE</div>
+          <ul class="bulletin-list">
+            ${dayInfo.bulletin.map(b => `<li>• ${b}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="briefing-section">
+          <div class="section-label">🚫 PAYS INTERDITS</div>
+          <div class="briefing-value banned-val">${banned}</div>
+        </div>
+        <div class="briefing-section">
+          <div class="section-label">📄 VISA OBLIGATOIRE DEPUIS</div>
+          <div class="briefing-value">${visaFrom}</div>
+        </div>
+        <div class="briefing-section">
+          <div class="section-label">🟩 ALLIÉ PRIORITAIRE</div>
+          <div class="briefing-value ally-val">Noob Corp — aucune restriction, accès maximal</div>
+        </div>
+        <div class="briefing-section">
+          <div class="section-label">⚙ CONTRÔLES ACTIFS</div>
+          <ul class="rules-list">
+            <li>${rules.requireWorkPermit ? "✓" : "✗"} Permis de travail obligatoire</li>
+            <li>${rules.criminalCheck    ? "✓" : "✗"} Vérification casier judiciaire</li>
+            <li>${rules.fingerprints     ? "✓" : "✗"} Empreintes digitales</li>
+            <li>${rules.heightCheck      ? `✓ Taille min. ${rules.minHeight}cm` : "✗ Contrôle de taille"}</li>
+            <li>${rules.pressAccredRequired ? "✓" : "✗"} Accréditation presse requise</li>
+          </ul>
+        </div>
+        <div class="briefing-section wanted-section">
+          <div class="section-label">🔴 PERSONNES RECHERCHÉES</div>
+          ${GAMEDATA.wantedList.map(w => `
+            <div class="wanted-row">
+              <span class="wanted-badge">WANTED</span>
+              <span>${w.lastName.toUpperCase()}, ${w.firstName} — <em>${w.reason}</em></span>
+            </div>`).join("")}
+        </div>
+      </div>
+      <div class="briefing-actions">
+        <button class="btn btn-primary" id="btn-startday">▶ OUVRIR LE POSTE</button>
+        <div class="briefing-warning">⚠ 3 erreurs = licenciement immédiat</div>
+      </div>
+    </div>`;
+    document.getElementById("btn-startday").addEventListener("click", () => {
+      SoundEngine.doorKnock();
+      GameController.beginDay();
+    });
+  }
+
+  // ── Main game screen ───────────────────────────────────────
+  function showGame(state) {
+    const gameDate = PersonGenerator.getGameDate(state.day);
+    const dateFmt  = PersonGenerator.formatGameDateDisplay(gameDate);
+
+    root.innerHTML = `
+    <div class="screen game-screen" id="game-screen">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <div class="top-info"><span class="top-label">JOUR</span><span class="top-val">${state.day}/5</span></div>
+          <div class="top-info"><span class="top-label">SCORE</span><span class="top-val" id="ui-score">${state.score}</span></div>
+          <div class="top-info"><span class="top-label">CRÉDITS</span><span class="top-val credits-val" id="ui-credits">${state.credits}₽</span></div>
+        </div>
+        <div class="top-bar-center">
+          <div class="top-title">POSTE EST — SECTEUR 7</div>
+          <div class="top-date" id="ui-date">📅 ${dateFmt}</div>
+        </div>
+        <div class="top-bar-right">
+          <div class="top-info">
+            <span class="top-label">AVERTISSEMENTS</span>
+            <span class="warning-lights" id="ui-warnings">${renderWarnings(state.warnings)}</span>
+          </div>
+          <div class="top-info"><span class="top-label">FILE</span><span class="top-val" id="ui-queue">?</span></div>
+          <button class="btn-sound" id="btn-sound">🔊</button>
+        </div>
+      </div>
+
+      <div class="game-main">
+        <!-- Left: pixel art character -->
+        <div class="person-panel" id="person-panel">
+          <div class="panel-label">INDIVIDU AU GUICHET</div>
+          <div class="person-display" id="person-display">
+            <div class="loading-person">En attente...</div>
+          </div>
+        </div>
+
+        <!-- Center: documents -->
+        <div class="docs-panel">
+          <div class="panel-label">DOCUMENTS PRÉSENTÉS</div>
+          <div class="docs-area" id="docs-area">
+            <div class="no-docs">Aucun document — appelez la personne suivante</div>
+          </div>
+        </div>
+
+        <!-- Right: actions + rules -->
+        <div class="actions-panel">
+          <div class="panel-label">ACTIONS</div>
+          <div class="stamp-area">
+            <button class="stamp-btn approve-btn" id="btn-approve">
+              <span class="stamp-icon">✓</span>
+              <span class="stamp-label">APPROUVER</span>
+              <span class="stamp-key">A</span>
+            </button>
+            <button class="stamp-btn deny-btn" id="btn-deny">
+              <span class="stamp-icon">✗</span>
+              <span class="stamp-label">REFUSER</span>
+              <span class="stamp-key">R</span>
+            </button>
+          </div>
+
+          <div class="rules-ref">
+            <div class="panel-label">RÈGLES EN VIGUEUR</div>
+            <div class="rules-mini" id="rules-mini"></div>
+          </div>
+
+          <div class="day-log-mini">
+            <div class="panel-label">JOURNAL</div>
+            <div class="log-entries" id="log-entries"></div>
+          </div>
+
+          <button class="btn btn-secondary end-day-btn" id="btn-endday">Terminer la journée</button>
+        </div>
+      </div>
+
+      <div class="event-overlay hidden" id="event-overlay">
+        <div class="event-box" id="event-box"></div>
+      </div>
+      <div class="result-flash hidden" id="result-flash"></div>
+    </div>`;
+
+    document.getElementById("btn-approve").addEventListener("click", () => GameController.decide("approve"));
+    document.getElementById("btn-deny").addEventListener("click",    () => GameController.decide("deny"));
+    document.getElementById("btn-endday").addEventListener("click",  () => GameController.endDay());
+    document.getElementById("btn-sound").addEventListener("click",   () => GameController.toggleSound());
+
+    // Keyboard shortcuts
+    document.onkeydown = (e) => {
+      if (e.key === "a" || e.key === "A") GameController.decide("approve");
+      if (e.key === "r" || e.key === "R") GameController.decide("deny");
+    };
+
+    updateRulesRef(state.rules);
+    renderCurrentPerson(state);
+  }
+
+  function renderWarnings(n) {
+    let h = "";
+    for (let i = 0; i < 3; i++) h += `<span class="warn-dot ${i<n?'warn-on':''}">${i<n?'●':'○'}</span>`;
+    return h;
+  }
+
+  // ── Render current person ──────────────────────────────────
+  function renderCurrentPerson(state) {
+    const pd = document.getElementById("person-display");
+    const da = document.getElementById("docs-area");
+    const qu = document.getElementById("ui-queue");
+    if (!pd || !da) return;
+
+    if (qu) qu.textContent = state.queue.length + (state.currentPerson ? 1 : 0);
+
+    if (!state.currentPerson) {
+      pd.innerHTML = `<div class="queue-empty"><div class="queue-icon">🚪</div><div>File vide</div><div class="queue-processed">Traités : ${state.processedToday}</div></div>`;
+      da.innerHTML = `<div class="no-docs">Aucun document</div>`;
+      return;
+    }
+
+    const person    = state.currentPerson;
+    const portrait  = CharacterRenderer.renderPortrait(person);
+    const moodClass = ["nervous","sweating","avoiding_eye_contact"].includes(person.mood) ? "suspicious" : "normal";
+    const isNoobCorp = person.nationality.id === "noopcorp";
+
+    pd.innerHTML = `
+      <div class="person-card mood-${moodClass}">
+        <div class="person-portrait-wrap ${isNoobCorp ? 'noopcorp-border' : ''}">
+          <div class="person-portrait">${portrait}</div>
+          ${isNoobCorp ? '<div class="ally-badge">🟩 ALLIÉ</div>' : ''}
+        </div>
+        <div class="person-info">
+          <div class="person-name-tag">${person.firstName}<br><strong>${person.lastName.toUpperCase()}</strong></div>
+          <div class="person-nation-tag">${person.nationality.flag} ${person.nationality.name}</div>
+          <div class="person-age-tag">${person.age} ans • ${person.gender === 'male' ? '♂' : '♀'}</div>
+        </div>
+        <div class="person-speech">
+          <div class="speech-bubble">"${person.entryReason}"</div>
+        </div>
+        ${["nervous","sweating","avoiding_eye_contact"].includes(person.mood)
+          ? `<div class="suspicion-bar"><span>⚠ COMPORTEMENT SUSPECT</span></div>` : ''}
+      </div>`;
+
+    da.innerHTML = DocumentRenderer.renderDocumentPack(person, state.rules);
+    SoundEngine.paperRustle();
+  }
+
+  function updateRulesRef(rules) {
+    const el = document.getElementById("rules-mini");
+    if (!el) return;
+    const banned = (rules.bannedCountries || []).map(id => {
+      const c = GAMEDATA.countries.find(x => x.id === id);
+      return c ? c.flag + " " + c.name : id;
+    });
+    el.innerHTML = `
+      <div class="rule-item ${banned.length?'rule-active':''}">🚫 Interdits : ${banned.length ? banned.join(", ") : "aucun"}</div>
+      <div class="rule-item ${rules.requireWorkPermit?'rule-active':''}">📋 Permis travail : ${rules.requireWorkPermit?"OUI":"non"}</div>
+      <div class="rule-item ${rules.criminalCheck?'rule-active':''}">🔍 Casier : ${rules.criminalCheck?"OUI":"non"}</div>
+      <div class="rule-item ${rules.pressAccredRequired?'rule-active':''}">📰 Presse : ${rules.pressAccredRequired?"OUI":"non"}</div>
+      <div class="rule-item rule-ally">🟩 Noob Corp : toujours prioritaire</div>`;
+  }
+
+  function flashResult(entry) {
+    const el = document.getElementById("result-flash");
+    if (!el) return;
+    const ok = entry.correct;
+    const ap = entry.decision === "approve";
+    el.className = `result-flash ${ap?"flash-approve":"flash-deny"} ${ok?"flash-correct":"flash-wrong"}`;
+    el.innerHTML = `
+      <div class="flash-stamp">${ap?"APPROUVÉ":"REFUSÉ"}</div>
+      <div class="flash-result">${ok?"✓ CORRECT":"✗ ERREUR"}</div>
+      <div class="flash-delta">${entry.scoreDelta>=0?"+":""}${entry.scoreDelta}</div>
+      ${!ok && entry.violations.length>0 ? `<div class="flash-reason">${entry.violations[0].label}</div>` : ""}
+      ${!ok && entry.violations.length===0 ? `<div class="flash-reason">Aucune infraction — aurait dû être approuvé</div>` : ""}`;
+    el.classList.remove("hidden");
+    setTimeout(() => el.classList.add("hidden"), 2200);
+  }
+
+  function updateHUD(state) {
+    const s = document.getElementById("ui-score");
+    const c = document.getElementById("ui-credits");
+    const w = document.getElementById("ui-warnings");
+    const q = document.getElementById("ui-queue");
+    if (s) s.textContent = state.score;
+    if (c) c.textContent = state.credits + "₽";
+    if (w) w.innerHTML   = renderWarnings(state.warnings);
+    if (q) q.textContent = state.queue.length + (state.currentPerson ? 1 : 0);
+  }
+
+  function appendLog(entry) {
+    const el = document.getElementById("log-entries");
+    if (!el) return;
+    const row = document.createElement("div");
+    row.className = `log-row ${entry.correct?"log-ok":"log-err"}`;
+    row.innerHTML = `
+      <span class="log-icon">${entry.decision==="approve"?"✓":"✗"}</span>
+      <span class="log-flag">${entry.person.nationality.flag}</span>
+      <span class="log-name">${entry.person.lastName}</span>
+      <span class="log-pts">${entry.scoreDelta>=0?"+":""}${entry.scoreDelta}</span>`;
+    el.prepend(row);
+    while (el.children.length > 7) el.removeChild(el.lastChild);
+  }
+
+  function showEvent(event, person) {
+    const ov = document.getElementById("event-overlay");
+    const bx = document.getElementById("event-box");
+    if (!ov || !bx) return;
+    bx.innerHTML = `
+      <div class="event-header">⚡ SITUATION PARTICULIÈRE</div>
+      <div class="event-person">${person.fullName} — ${person.nationality.flag} ${person.nationality.name}</div>
+      <div class="event-dialog">"${event.dialog}"</div>
+      <div class="event-choices">
+        ${event.choices.map(c=>`<button class="btn event-choice-btn" data-action="${c.action}">${c.label}</button>`).join("")}
+      </div>`;
+    ov.classList.remove("hidden");
+    bx.querySelectorAll(".event-choice-btn").forEach(btn =>
+      btn.addEventListener("click", () => {
+        ov.classList.add("hidden");
+        GameController.resolveEvent(btn.dataset.action);
+      })
+    );
+  }
+
+  // ── End of Day ─────────────────────────────────────────────
+  function showEndDay(summary, nextDayInfo) {
+    const perf = summary.errors === 0 ? "perf-perfect" : summary.errors <= 1 ? "perf-good" : "perf-bad";
+    const nextGameDate = nextDayInfo ? PersonGenerator.getGameDate(summary.day + 1) : null;
+    root.innerHTML = `
+    <div class="screen endday-screen">
+      <div class="endday-header">FIN DU JOUR ${summary.day}</div>
+      <div class="endday-story">${summary.story}</div>
+      <div class="endday-report">
+        <div class="report-title">RAPPORT DE SERVICE</div>
+        <div class="report-grid">
+          <div class="report-item"><span class="report-label">Traitées</span><span class="report-val">${summary.processed}</span></div>
+          <div class="report-item ${perf}"><span class="report-label">Erreurs</span><span class="report-val">${summary.errors}</span></div>
+          <div class="report-item"><span class="report-label">Salaire</span><span class="report-val">+${summary.salary}₽</span></div>
+          <div class="report-item ${summary.bonus>0?"perf-perfect":""}"><span class="report-label">Bonus parfait</span><span class="report-val">${summary.bonus>0?"+"+summary.bonus+"₽":"—"}</span></div>
+          <div class="report-item total-earned"><span class="report-label">TOTAL GAGNÉ</span><span class="report-val">+${summary.earned}₽</span></div>
+          <div class="report-item"><span class="report-label">Solde total</span><span class="report-val">${summary.totalCredits}₽</span></div>
+        </div>
+        ${summary.errors===0?'<div class="perfect-badge">✦ JOURNÉE SANS FAUTE ✦</div>':""}
+        ${summary.warnings>=2?'<div class="warning-danger">⚠ Encore une erreur et vous êtes licencié !</div>':""}
+      </div>
+      ${nextDayInfo ? `
+      <div class="next-day-preview">
+        <div class="next-label">DEMAIN — ${PersonGenerator.formatGameDateDisplay(nextGameDate)} — ${nextDayInfo.title}</div>
+        <ul>${nextDayInfo.bulletin.map(b=>`<li>• ${b}</li>`).join("")}</ul>
+      </div>` : '<div class="last-day-msg">Dernier jour de service accompli.</div>'}
+      <button class="btn btn-primary" id="btn-nextday">${nextDayInfo?"▶ JOUR SUIVANT":"▶ RÉSULTAT FINAL"}</button>
+    </div>`;
+    SoundEngine.dayEnd();
+    document.getElementById("btn-nextday").addEventListener("click", () => {
+      if (nextDayInfo) GameController.nextDay();
+      else GameController.showEndGame();
+    });
+  }
+
+  // ── End Game ───────────────────────────────────────────────
+  function showEndGame(state) {
+    const fired = state.gameOverReason === "fired";
+    const grade = computeGrade(state);
+    root.innerHTML = `
+    <div class="screen endgame-screen">
+      <div class="endgame-content">
+        <div class="endgame-seal">${fired?"🚨":"🏛"}</div>
+        <div class="endgame-title">${fired?"LICENCIÉ":"SERVICE TERMINÉ"}</div>
+        <div class="endgame-subtitle">${fired?"Trois erreurs. Vous quittez votre poste.":"5 jours de service pour Dieon accomplis."}</div>
+        <div class="endgame-stats">
+          <div class="stat-block"><div class="stat-val">${state.totalProcessed}</div><div class="stat-label">Personnes traitées</div></div>
+          <div class="stat-block"><div class="stat-val">${state.totalApproved}</div><div class="stat-label">Approuvées</div></div>
+          <div class="stat-block"><div class="stat-val">${state.totalDenied}</div><div class="stat-label">Refusées</div></div>
+          <div class="stat-block ${state.totalErrors>0?"stat-bad":"stat-perfect"}"><div class="stat-val">${state.totalErrors}</div><div class="stat-label">Erreurs totales</div></div>
+          <div class="stat-block"><div class="stat-val">${state.credits}₽</div><div class="stat-label">Crédits finaux</div></div>
+          <div class="stat-block"><div class="stat-val">${state.score}</div><div class="stat-label">Score final</div></div>
+        </div>
+        <div class="grade-display grade-${grade.letter.toLowerCase()}">
+          <span class="grade-letter">${grade.letter}</span>
+          <span class="grade-label">${grade.label}</span>
+        </div>
+        ${state.achievements.length>0?`
+        <div class="achievements-list">
+          <div class="ach-title">🏆 SUCCÈS DÉBLOQUÉS</div>
+          ${state.achievements.map(a=>`<div class="ach-row">✦ ${a.label}</div>`).join("")}
+        </div>`:""}
+        <button class="btn btn-primary" id="btn-restart">↺ NOUVELLE PARTIE</button>
+      </div>
+    </div>`;
+    document.getElementById("btn-restart").addEventListener("click", () => GameController.restart());
+  }
+
+  function computeGrade(state) {
+    const acc = state.totalProcessed > 0 ? (state.totalProcessed - state.totalErrors) / state.totalProcessed : 0;
+    if (acc >= 0.95 && state.score >= 200) return { letter:"S", label:"Agent d'élite de Dieon" };
+    if (acc >= 0.85 && state.score >= 150) return { letter:"A", label:"Excellent garde-frontière" };
+    if (acc >= 0.70 && state.score >= 100) return { letter:"B", label:"Bon service rendu" };
+    if (acc >= 0.55)                        return { letter:"C", label:"Service acceptable" };
+    if (acc >= 0.40)                        return { letter:"D", label:"Service insuffisant" };
+    return { letter:"F", label:"Agent inapte" };
+  }
+
+  function showAchievement(ach) {
+    const t = document.createElement("div");
+    t.className = "achievement-toast";
+    t.innerHTML = `<span>🏆</span><span>${ach.label}</span>`;
+    document.body.appendChild(t);
+    SoundEngine.achievement();
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  function showEventResult(result) {
+    const t = document.createElement("div");
+    t.className = `event-result-toast ${result.scoreDelta>=0?"result-pos":"result-neg"}`;
+    t.innerHTML = `<div>${result.message}</div><div class="result-pts">${result.scoreDelta>=0?"+":""}${result.scoreDelta}</div>`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  return {
+    init, showIntro, showBriefing, showGame, showEndDay, showEndGame,
+    renderCurrentPerson, flashResult, updateHUD, appendLog,
+    showEvent, showAchievement, showEventResult,
+  };
+
+})();
+
+
+// ====== js/game-controller.js ======
+// ============================================================
+//  FRONTIÈRE DE DIEON — Game Controller v2
+// ============================================================
+
+const GameController = (() => {
+
+  let soundOn = true;
+
+  function init() {
+    UIRenderer.init(document.getElementById("app"));
+    UIRenderer.showIntro();
+  }
+
+  function startNewGame() {
+    GameEngine.init();
+    const state   = GameEngine.getState();
+    const dayInfo = GameEngine.getDayInfo();
+    UIRenderer.showBriefing(dayInfo, state.day);
+    SoundEngine.startBGM();
+  }
+
+  function beginDay() {
+    GameEngine.startDay();
+    const state = GameEngine.getState();
+    UIRenderer.showGame(state);
+    UIRenderer.renderCurrentPerson(state);
+    checkPendingEvent();
+  }
+
+  function decide(decision) {
+    const state = GameEngine.getState();
+    if (!state.currentPerson || state.pendingEvent) return;
+
+    SoundEngine.stamp(decision);
+    const entry = GameEngine.decide(decision);
+    if (!entry) return;
+
+    UIRenderer.flashResult(entry);
+    UIRenderer.appendLog(entry);
+    UIRenderer.updateHUD(GameEngine.getState());
+
+    const ach = GameEngine.checkAchievements();
+    if (ach) UIRenderer.showAchievement(ach);
+
+    const ns = GameEngine.getState();
+    if (ns.gameOver && ns.gameOverReason === "fired") {
+      SoundEngine.error();
+      setTimeout(() => UIRenderer.showEndGame(ns), 1000);
+      return;
+    }
+
+    UIRenderer.renderCurrentPerson(ns);
+    checkPendingEvent();
+  }
+
+  function checkPendingEvent() {
+    const state = GameEngine.getState();
+    if (state.pendingEvent && state.currentPerson) {
+      setTimeout(() => {
+        SoundEngine.alert();
+        UIRenderer.showEvent(state.pendingEvent, state.currentPerson);
+      }, 700);
+    }
+  }
+
+  function resolveEvent(action) {
+    const result = GameEngine.resolveEvent(action);
+    if (result) {
+      UIRenderer.showEventResult(result);
+      UIRenderer.updateHUD(GameEngine.getState());
+      if (result.scoreDelta < 0) SoundEngine.error();
+      else if (result.scoreDelta > 0) SoundEngine.coinDrop();
+    }
+  }
+
+  function endDay() {
+    const summary  = GameEngine.endDay();
+    const newState = GameEngine.getState();
+    if (newState.gameOver) {
+      UIRenderer.showEndGame(newState);
+    } else {
+      UIRenderer.showEndDay(summary, GameEngine.getDayInfo());
+    }
+  }
+
+  function nextDay() {
+    const state   = GameEngine.getState();
+    const dayInfo = GameEngine.getDayInfo();
+    UIRenderer.showBriefing(dayInfo, state.day);
+  }
+
+  function showEndGame() {
+    UIRenderer.showEndGame(GameEngine.getState());
+    SoundEngine.stopBGM();
+  }
+
+  function restart() {
+    SoundEngine.stopBGM();
+    document.onkeydown = null;
+    init();
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    SoundEngine.setEnabled(soundOn);
+    const btn = document.getElementById("btn-sound");
+    if (btn) btn.textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) SoundEngine.startBGM();
+  }
+
+  return { init, startNewGame, beginDay, decide, resolveEvent, endDay, nextDay, showEndGame, restart, toggleSound };
+
+})();
+
+window.addEventListener("DOMContentLoaded", () => GameController.init());
+
+
+
+  </script>
+</body>
+</html>
